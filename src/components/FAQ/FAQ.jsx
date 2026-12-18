@@ -18,24 +18,24 @@ const FAQItem = ({ question, answer }) => {
 const FAQ = () => {
   const faqData = [
     {
-      question: "Who can attend the Chicago Symposium on Transformative AI?",
+      question: "Who can attend the Chicago Symposium on AI Alignment?",
       answer:
-        "The symposium is an exclusive event for 30-40 of the most promising undergraduate students in the field of AI safety. Thus, we will select for applicants who have taken steps towards starting a career in AI Safety.",
+        "The symposium is for researchers working on AI alignment, from students to faculty and industry researchers. Most attendees will come from UIUC, UChicago and other Midwest universities, alongside speakers, reviewers, funders and industry researchers.",
     },
     {
-      question: "What kind of speakers can attendees expect?",
+      question: "How do I submit my work?",
       answer:
-        "We aim to invite around 8 speakers, covering areas such as technical AI safety, AI governance, and meta-level considerations. Our speakers will be selected for their generalist thinking, mentoring experience, and ability to prompt thoughtful conversation. We emphasize a 'scout mindset' approach, encouraging speakers to avoid unsubstantiated claims and engage in rigorous discourse.",
+        "The call for submissions opens on December 21. Submissions go to one of four tracks: Scalable Oversight & Robustness, Interpretability & Learning Dynamics, Value Alignment & Agent Foundations, or the Open Track. Each is reviewed by topic-matched reviewers under a meta-reviewer. Details will be posted on this site.",
     },
     {
-      question: "Is there a cost to attend the symposium?",
+      question: "What happens after the symposium?",
       answer:
-        "While we aim to be generous with travel expenses (subject to funding constraints), we will not cover all attendee expenses. This is to ensure commitment from participants. ",
+        "Promising projects from each track can receive funding, compute and research management through a seed fund overseen by UChicago XLab and AI Alignment @ Illinois. Ideas from the symposium are also kept in an open archive.",
     },
     {
-      question: "How will the success of the symposium be measured?",
+      question: "How is this different from the 2025 symposium?",
       answer:
-        "We plan to assess the symposium's impact through several methods: quantitative self-assessments before and after the event to measure improvements in attendees' world models, participant feedback and self-reflection, and follow-ups a few months after the event to gauge the stickiness of benefits and any resulting career or project decisions.",
+        "The 2025 Chicago Symposium on Transformative AI brought together about 50 undergraduates, professionals and speakers. Attendees asked for more technical depth, joint project work and one-on-one time, so this edition adds reviewed research submissions, structured and self-proposed sessions, app-booked one-on-ones, and support for continuing projects afterward.",
     },
   ];
 

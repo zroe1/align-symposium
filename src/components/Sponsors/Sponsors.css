@@ -96,3 +96,6 @@
   .sponsors-thanks {
     transition-delay: 0.5s;
   }
+.sponsors-thanks a {
+  color: #8d0f0f;
+}

@@ -95,3 +95,6 @@
   .registration-content .interest-button {
     transition-delay: 0.3s;
   }
+.registration-content a:not(.interest-button) {
+  color: #8d0f0f;
+}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import "./Register.css";
+import { event } from "../../content";
 
 const Register = () => {
   const observerRef = useRef(null);
@@ -32,22 +33,32 @@ const Register = () => {
 
   return (
     <div className="registration-container">
-      <h2 className="registration-title">Applications are closed</h2>
+      <h2 className="registration-title">Get Involved</h2>
       <div className="registration-divider-container">
         <div className="registration-divider"></div>
       </div>
       <div className="registration-content">
         <p className="fade-element" style={{ fontSize: "18px" }}>
-          Applications are now closed. Thank you to everyone who applied!
+          {event.submissionsUrl
+            ? "Submissions are open. Share your alignment research with the symposium."
+            : `${event.submissionsLabel}. Check back here for submission details.`}
         </p>
-        {/* <p className="fade-element" style={{ fontSize: "18px", marginBottom: "25px" }}>
-          We will cover travel and accommodation costs if we admit you.
-        </p> */}
-        {/* <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLSd5f0PaFaeFQs9BfyLH3SbaGPg7F_RTT5t-HCiy8xMUA33q6A/viewform?usp=sharing"
-          className="interest-button fade-element">
-          Apply Now
-        </a> */}
+        {event.submissionsUrl && (
+          <a href={event.submissionsUrl} className="interest-button fade-element">
+            Submit your work
+          </a>
+        )}
+        {event.manifundUrl && (
+          <p className="fade-element" style={{ fontSize: "18px" }}>
+            Want to help make this happen?{" "}
+            <a href={event.manifundUrl}>Support the symposium on Manifund</a>.
+          </p>
+        )}
+        {event.lessWrongUrl && (
+          <p className="fade-element" style={{ fontSize: "18px" }}>
+            Read more in our <a href={event.lessWrongUrl}>LessWrong announcement</a>.
+          </p>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import forum from "./forum.jpg";
 import "./About.css";
+import { event } from "../../content";
 
 const About = () => {
   const observerRef = useRef(null);
@@ -46,18 +47,20 @@ const About = () => {
         </h2>
         <div className="marroon-divider fade-element" id="about-divider-desktop"></div>
         <p className="about-text fade-element">
-          The Chicago Symposium on Transformative AI is a two-day event taking place on March 29-30,
-          2025, at the David Rubenstein Forum at the University of Chicago. We invite 30-40 of the
-          most promising undergraduate students in the field of AI safety. Over a weekend, students
-          will be immersed in an intellectually vibrant and professional atmosphere, hear from
-          speakers in technical and governance, and collaborate with like-minded peers.
+          The Chicago Symposium on AI Alignment brings together researchers from UIUC, UChicago,
+          other Midwest universities and industry for a research symposium at the University of Chicago ({event.dates}). Researchers submit work to one of four tracks, each reviewed by
+          topic-matched reviewers and overseen by a meta-reviewer. Accepted work is presented in
+          talks, posters and small-group sessions, with one-on-one meetings booked through the
+          conference app.
         </p>
         <p className="about-text fade-element">
-          Our belief is that students committed to work on AI Safety should think independently
-          about what transformative AI will look like and come up with their own strategies without
-          committing too early to existing proposals. Ultimately, our theory of change is that
-          putting high-context students in the same room with a focus on developing mental models
-          and challenging assumptions will substantially increase effectiveness of future efforts.
+          The symposium is also a starting point. Promising projects from each track can receive
+          funding, compute and research management through a seed fund overseen by UChicago XLab and
+          AI Alignment @ Illinois, and ideas from every session are kept in an open archive.
+        </p>
+        <p className="about-text fade-element">
+          This is the second Chicago Symposium. The first, the Chicago Symposium on Transformative
+          AI, was held in March 2025 at the David Rubenstein Forum.
         </p>
       </div>
     </div>

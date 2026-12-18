@@ -1,23 +1,25 @@
 import React from "react";
 import "./Footer.css";
+import { event, contacts } from "../../content";
 
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-section">
-          <h3>Chicago Symposium on Transformative AI</h3>
-          <p>March 29-30, 2025</p>
-          <p>David Rubenstein Forum, University of Chicago</p>
+          <h3>{event.name}</h3>
+          <p>{event.dates}</p>
+          <p>{event.venue}</p>
         </div>
         <div className="footer-section">
           <h3>Contact Us</h3>
-          <p>avikg@uchicago.edu</p>
-          <p>jialingjiao@uchicago.edu</p>
+          {contacts.map((c) => (
+            <p key={c}>{c}</p>
+          ))}
         </div>
       </div>
       <div className="footer-bottom">
-        <p>&copy; 2024 Chicago Symposium on Transformative AI. All rights reserved.</p>
+        <p>&copy; 2026 Chicago Symposium on AI Alignment. All rights reserved.</p>
       </div>
     </footer>
   );

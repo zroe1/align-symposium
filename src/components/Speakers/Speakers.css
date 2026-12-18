@@ -186,3 +186,24 @@
       max-width: 100%;
     }
   }
+/* Text-only cards for committee and organizers */
+.committee-card {
+  height: auto;
+  min-height: 140px;
+  flex: 0 0 320px;
+}
+
+.committee-card .speaker-info {
+  justify-content: flex-start;
+}
+
+.committee-subtitle {
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .committee-card {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
