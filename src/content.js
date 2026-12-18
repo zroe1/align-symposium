@@ -167,7 +167,7 @@ export const afterEvent = [
   {
     name: "Alignment Theory Hub Seed Fund",
     description:
-      "The most promising reviewed projects from student researchers in each track can receive funding, compute and research oversight through UChicago XLab and AI Alignment @ Illinois, to keep collaborations going after the symposium.",
+      "The most promising reviewed projects from student researchers in each track can receive funding, compute and research oversight through UChicago XLab, to keep collaborations going after the symposium.",
   },
   {
     name: "Funder workshops",
@@ -191,7 +191,7 @@ export const metaReviewers = [
 ];
 
 export const organizers = [
-  { name: "Evan Coats", role: "General Chair", affiliation: "UIUC Siebel School; AI Alignment @ Illinois" },
+  { name: "Evan Coats", role: "General Chair", affiliation: "UIUC Siebel School" },
   { name: "Jo Jiao", role: "Co-Chair", affiliation: "UChicago XLab; organizer of the first symposium" },
   { name: "Chirag Rastogi", role: "Outreach Lead", affiliation: "UIUC" },
   { name: "Madeleine Hoffman", role: "Lead Organizer & Research Manager", affiliation: "UChicago XLab" },
@@ -200,7 +200,6 @@ export const organizers = [
 export const hosts = [
   { name: "Siebel School of Computing and Data Science, UIUC", role: "Co-host and review", url: "https://siebelschool.illinois.edu/" },
   { name: "UChicago Existential Risk Laboratory (XLab)", role: "Co-host and venue", url: "https://xrisk.uchicago.edu/" },
-  { name: "AI Alignment @ Illinois", role: "Review and research seeding", url: "https://aialignmentillinois.org/" },
 ];
 
 export const partners = [
