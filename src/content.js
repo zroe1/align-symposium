@@ -10,7 +10,7 @@ export const event = {
   who: "120 to 180 researchers: faculty, graduate students, industry researchers and undergraduates",
   // Leave a URL empty to hide its button.
   submissionsUrl: "",
-  submissionsNote: "The first call for submissions opens December 21, 2026.",
+  submissionsNote: "The call for submissions opens in January 2027.",
   manifundUrl: "",
   lessWrongUrl: "",
 };
@@ -27,6 +27,7 @@ export const tracksIntro =
 export const tracks = [
   {
     name: "Interpretability & Learning Dynamics",
+    art: "interpretability",
     description:
       "We cannot trust models we cannot understand. This track develops techniques and unified theories for representing what models learn across levels of abstraction, and how that changes over training and time, so we can verify which alignment-relevant properties a model has acquired.",
     topics: [
@@ -46,6 +47,7 @@ export const tracks = [
   },
   {
     name: "Value Alignment & Agent Foundations",
+    art: "alignment",
     description:
       "How models respond to incentives and rewards in ambiguous environments, especially as they modify or adapt, goes beyond standard reinforcement learning. This track explores approaches for incentivizing agents to act on human intent: technically, economically and philosophically.",
     topics: [
@@ -65,6 +67,7 @@ export const tracks = [
   },
   {
     name: "Scalable Oversight & Robustness",
+    art: "oversight",
     description:
       "Frontier labs are scaling intelligence across agents, contexts and architectures. How can alignment stay invariant across scale? How can errors self-correct? How can values generalize from a weaker aligned model to a stronger learner? This track confronts keeping self-improving systems aligned.",
     topics: [
@@ -84,6 +87,7 @@ export const tracks = [
   },
   {
     name: "Open Track",
+    art: "open",
     description:
       "Alignment research that does not fall under the other three tracks. Alignment metascience and replications are welcome here.",
     topics: [],
@@ -119,7 +123,7 @@ export const submissionNotes = [
 
 // Tentative; update as dates are confirmed.
 export const dates = [
-  { date: "Dec 21, 2026", label: "First call for research submissions" },
+  { date: "Jan 2027", label: "Call for research submissions opens" },
   { date: "Feb 1, 2027", label: "Submission deadline" },
   { date: "Feb to Mar 2027", label: "Review and response period" },
   { date: "Mar 22, 2027", label: "Final decisions" },

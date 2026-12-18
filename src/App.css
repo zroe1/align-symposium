@@ -74,11 +74,30 @@
 }
 
 /* Hero */
+/* Main image: a strange attractor (Clifford map), over the brand gradient.
+   The first layer darkens the left side so the text stays readable. */
 .hero {
-  background: radial-gradient(1200px 500px at 85% -10%, rgba(255, 255, 255, 0.14), transparent),
+  background: linear-gradient(
+      90deg,
+      rgba(60, 0, 14, 0.94) 0%,
+      rgba(60, 0, 14, 0.84) 42%,
+      rgba(60, 0, 14, 0.5) 62%,
+      rgba(60, 0, 14, 0.12) 80%,
+      rgba(60, 0, 14, 0) 92%
+    ),
+    url("./assets/hero-attractor.webp") right max(-11.7vw, -152px) top 14% / min(68vw, 900px) auto
+      no-repeat,
     linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 45%, var(--navy) 100%);
   color: #fff;
   padding: 96px 0 88px;
+}
+
+.hero-edition,
+.hero-title,
+.hero-summary,
+.hero-meta,
+.hero-note {
+  text-shadow: 0 1px 16px rgba(40, 0, 10, 0.6);
 }
 
 .hero-inner {
@@ -307,6 +326,17 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
+}
+
+.track-card {
+  overflow: hidden;
+}
+
+.track-art {
+  display: block;
+  width: calc(100% + 56px);
+  height: auto;
+  margin: -28px -28px 22px;
 }
 
 .track-number,
@@ -640,6 +670,16 @@
   .after-grid {
     gap: 28px;
   }
+
+  /* On narrow screens the main image sits below the text instead of beside it.
+     0.732 is the image's height divided by its width. */
+  .hero {
+    --hero-art: clamp(320px, 88vw, 620px);
+    padding-bottom: calc(var(--hero-art) * 0.732 + 36px);
+    background: url("./assets/hero-attractor.webp") center bottom 20px / var(--hero-art) auto
+        no-repeat,
+      linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 45%, var(--navy) 100%);
+  }
 }
 
 @media (max-width: 760px) {
@@ -670,7 +710,7 @@
   }
 
   .hero {
-    padding: 64px 0 56px;
+    padding-top: 64px;
   }
 
   .hero-summary {

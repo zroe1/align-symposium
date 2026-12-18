@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import forum from "./assets/forum.jpg";
+import TrackArt from "./TrackArt";
 import {
   event,
   mission,
@@ -146,6 +147,7 @@ const Tracks = () => (
     <div className="track-grid">
       {tracks.map((track, i) => (
         <article key={track.name} className="card track-card">
+          <TrackArt kind={track.art} />
           <p className="track-number">{i < 3 ? `Track ${i + 1}` : "Plus"}</p>
           <h3>{track.name}</h3>
           <p>{track.description}</p>
