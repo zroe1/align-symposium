@@ -1,7 +1,30 @@
-body {
-  margin: 0px;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-* {
-  font-family: 'Merriweather', serif;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2430;
+  background: #fbfaf7;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Source Serif 4", Georgia, serif;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
 }

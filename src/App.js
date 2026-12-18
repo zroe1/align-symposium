@@ -1,25 +1,391 @@
+import { useState } from "react";
 import "./App.css";
-import Header from "./components/Header";
-import About from "./components/About/About";
-import HowWeAreDifferent from "./components/HowWeAreDifferent/HowWeAreDifferent";
-import FAQ from "./components/FAQ/FAQ";
-import Footer from "./components/Footer/Footer";
-import Sponsors from "./components/Sponsors/Sponsors";
-import Register from "./components/Register/Register";
-import Speakers from "./components/Speakers/Speakers";
+import forum from "./assets/forum.jpg";
+import TrackArt from "./TrackArt";
+import {
+  event,
+  mission,
+  tracksIntro,
+  tracks,
+  routes,
+  submissionNotes,
+  dates,
+  program,
+  afterEvent,
+  metaReviewers,
+  organizers,
+  hosts,
+  partners,
+  firstEdition,
+  faq,
+  contacts,
+} from "./content";
+
+const navLinks = [
+  ["About", "about"],
+  ["Tracks", "tracks"],
+  ["Submit", "submit"],
+  ["Program", "program"],
+  ["People", "people"],
+  ["FAQ", "faq"],
+];
+
+const Section = ({ id, eyebrow, title, tone = "light", children }) => (
+  <section id={id} className={`section section-${tone}`}>
+    <div className="container">
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      {title && <h2 className="section-title">{title}</h2>}
+      {children}
+    </div>
+  </section>
+);
+
+const Nav = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <nav className="nav">
+      <div className="container nav-inner">
+        <a href="#top" className="nav-brand">
+          Chicago Symposium on AI Alignment
+        </a>
+        <button
+          className="nav-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}>
+          <span />
+          <span />
+          <span />
+        </button>
+        <ul className={`nav-links ${open ? "nav-links-open" : ""}`}>
+          {navLinks.map(([label, id]) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={() => setOpen(false)}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  );
+};
+
+const Hero = () => (
+  <header id="top" className="hero">
+    <div className="container hero-inner">
+      <p className="hero-edition">{event.edition}</p>
+      <h1 className="hero-title">{event.name}</h1>
+      <p className="hero-summary">{event.summary}</p>
+      <p className="hero-meta">
+        <span>{event.when}</span>
+        <span className="hero-dot" aria-hidden="true">
+          ·
+        </span>
+        <span>{event.where}</span>
+      </p>
+      <div className="hero-actions">
+        {event.submissionsUrl ? (
+          <a className="button button-primary" href={event.submissionsUrl}>
+            Submit your research
+          </a>
+        ) : (
+          <a className="button button-primary" href="#submit">
+            How to submit
+          </a>
+        )}
+        <a className="button button-ghost" href="#tracks">
+          Explore the tracks
+        </a>
+        {event.manifundUrl && (
+          <a className="button button-ghost" href={event.manifundUrl}>
+            Support us on Manifund
+          </a>
+        )}
+      </div>
+      {!event.submissionsUrl && <p className="hero-note">{event.submissionsNote}</p>}
+    </div>
+  </header>
+);
+
+const Glance = () => (
+  <div className="glance">
+    <div className="container glance-grid">
+      {[
+        ["When", event.when],
+        ["Where", event.where],
+        ["Who", event.who],
+      ].map(([label, value]) => (
+        <div key={label} className="glance-item">
+          <p className="glance-label">{label}</p>
+          <p className="glance-value">{value}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const About = () => (
+  <Section id="about" eyebrow="Why this symposium" title="A Midwest hub for alignment research">
+    <div className="about-grid">
+      <div className="prose">
+        {mission.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
+      <figure className="about-figure">
+        <img src={forum} alt="The David Rubenstein Forum at the University of Chicago" />
+        <figcaption>The David Rubenstein Forum, home of the first symposium in 2025.</figcaption>
+      </figure>
+    </div>
+  </Section>
+);
+
+const Tracks = () => (
+  <Section id="tracks" tone="tint" eyebrow="Research scope" title="Tracks">
+    <p className="lede">{tracksIntro}</p>
+    <div className="track-grid">
+      {tracks.map((track, i) => (
+        <article key={track.name} className="card track-card">
+          <TrackArt kind={track.art} />
+          <p className="track-number">{i < 3 ? `Track ${i + 1}` : "Plus"}</p>
+          <h3>{track.name}</h3>
+          <p>{track.description}</p>
+          {track.topics.length > 0 && (
+            <ul className="tags" aria-label={`${track.name} topics`}>
+              {track.topics.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+  </Section>
+);
+
+const Submit = () => (
+  <Section id="submit" eyebrow="Call for submissions" title="Three ways to take part">
+    <div className="route-grid">
+      {routes.map((route, i) => (
+        <article key={route.name} className="card route-card">
+          <p className="route-number">Route {i + 1}</p>
+          <h3>{route.name}</h3>
+          <p className="route-who">{route.who}</p>
+          <p>{route.description}</p>
+        </article>
+      ))}
+    </div>
+    <div className="submit-lower">
+      <div>
+        <h3 className="subhead">Review</h3>
+        <ul className="bullets">
+          {submissionNotes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+        {event.submissionsUrl ? (
+          <a className="button button-primary" href={event.submissionsUrl}>
+            Submit your research
+          </a>
+        ) : (
+          <p className="callout">{event.submissionsNote}</p>
+        )}
+      </div>
+      <div>
+        <h3 className="subhead">Key dates (tentative)</h3>
+        <ol className="timeline">
+          {dates.map((d) => (
+            <li key={d.label}>
+              <span className="timeline-date">{d.date}</span>
+              <span>{d.label}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+);
+
+const Program = () => (
+  <Section id="program" tone="dark" eyebrow="Three days" title="Program">
+    <p className="lede">{program.intro}</p>
+    <div className="day-grid">
+      {program.days.map((d) => (
+        <article key={d.day} className="day-card">
+          <h3>{d.day}</h3>
+          <ul>
+            {d.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <p className="fine-print">Program is tentative and will be updated as speakers are confirmed.</p>
+  </Section>
+);
+
+const AfterEvent = () => (
+  <Section eyebrow="Beyond the weekend" title="From ideas to funded research">
+    <div className="after-grid">
+      {afterEvent.map((item) => (
+        <article key={item.name} className="after-item">
+          <h3>{item.name}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+);
+
+const PersonGrid = ({ people }) => (
+  <div className="person-grid">
+    {people.map((p) => (
+      <div key={p.name} className="person">
+        <p className="person-name">{p.name}</p>
+        <p className="person-role">{p.role}</p>
+        <p className="person-affiliation">{p.affiliation}</p>
+      </div>
+    ))}
+  </div>
+);
+
+const People = () => (
+  <Section id="people" tone="tint" eyebrow="Who's involved" title="People">
+    <h3 className="subhead">Meta-review committee</h3>
+    <PersonGrid people={metaReviewers} />
+    <p className="fine-print">More committee members will be announced soon.</p>
+    <h3 className="subhead">Organizers</h3>
+    <PersonGrid people={organizers} />
+    <div className="org-grid">
+      <div>
+        <h3 className="subhead">Hosted by</h3>
+        <ul className="org-list">
+          {hosts.map((h) => (
+            <li key={h.name}>
+              <a href={h.url}>{h.name}</a>
+              <span>{h.role}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 className="subhead">In partnership with</h3>
+        <ul className="org-list">
+          {partners.map((p) => (
+            <li key={p.name}>
+              <a href={p.url}>{p.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+);
+
+const FirstEdition = () => (
+  <Section eyebrow="Building on 2025" title="The first Chicago Symposium">
+    <div className="first-grid">
+      <div className="prose">
+        <p>{firstEdition.summary}</p>
+        <p>{firstEdition.changes}</p>
+        <p>
+          <a className="text-link" href={firstEdition.archiveUrl}>
+            {firstEdition.archiveLabel} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+      <blockquote className="quote">
+        <p>“{firstEdition.quote}”</p>
+        <cite>{firstEdition.quoteSource}</cite>
+      </blockquote>
+    </div>
+  </Section>
+);
+
+const FAQItem = ({ q, a }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="faq-item">
+      <button className="faq-q" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span>{q}</span>
+        <span className="faq-icon" aria-hidden="true">
+          {open ? "−" : "+"}
+        </span>
+      </button>
+      {open && <p className="faq-a">{a}</p>}
+    </div>
+  );
+};
+
+const FAQ = () => (
+  <Section id="faq" tone="tint" eyebrow="Questions" title="FAQ">
+    <div className="faq-list">
+      {faq.map((f) => (
+        <FAQItem key={f.q} {...f} />
+      ))}
+    </div>
+  </Section>
+);
+
+const Footer = () => (
+  <footer className="footer">
+    <div className="container footer-grid">
+      <div>
+        <p className="footer-title">{event.name}</p>
+        <p>{event.when}</p>
+        <p>{event.where}</p>
+      </div>
+      <div>
+        <p className="footer-title">Contact</p>
+        {contacts.map((c) => (
+          <p key={c}>
+            <a href={`mailto:${c}`}>{c}</a>
+          </p>
+        ))}
+      </div>
+      <div>
+        <p className="footer-title">More</p>
+        <p>
+          <a href={firstEdition.archiveUrl}>{firstEdition.archiveFooterLabel}</a>
+        </p>
+        {event.manifundUrl && (
+          <p>
+            <a href={event.manifundUrl}>Manifund</a>
+          </p>
+        )}
+        {event.lessWrongUrl && (
+          <p>
+            <a href={event.lessWrongUrl}>LessWrong announcement</a>
+          </p>
+        )}
+      </div>
+    </div>
+    <div className="container footer-bottom">
+      <p>&copy; 2026 Chicago Symposium on AI Alignment</p>
+    </div>
+  </footer>
+);
 
 function App() {
   return (
-    <div>
-      <Header></Header>
-      <About></About>
-      <HowWeAreDifferent></HowWeAreDifferent>
-      <Speakers></Speakers>
-      <Register></Register>
-      <Sponsors></Sponsors>
-      <FAQ></FAQ>
-      <Footer></Footer>
-    </div>
+    <>
+      <Nav />
+      <Hero />
+      <Glance />
+      <main>
+        <About />
+        <Tracks />
+        <Submit />
+        <Program />
+        <AfterEvent />
+        <People />
+        <FirstEdition />
+        <FAQ />
+      </main>
+      <Footer />
+    </>
   );
 }
 
