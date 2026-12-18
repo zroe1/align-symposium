@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import "./Sponsors.css";
 import uchicago from "./uchicago.png";
-import { hosts } from "../../content";
+import { hosts, partners } from "../../content";
 
 const Sponsors = () => {
   const observerRef = useRef(null);
@@ -47,6 +47,12 @@ const Sponsors = () => {
         {hosts.map((host) => (
           <p key={host.name}>
             <a href={host.url}>{host.name}</a>
+          </p>
+        ))}
+        <h3>In partnership with</h3>
+        {partners.map((partner) => (
+          <p key={partner.name}>
+            <a href={partner.url}>{partner.name}</a>
           </p>
         ))}
         <p>

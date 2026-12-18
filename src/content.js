@@ -58,4 +58,6 @@ export const hosts = [
   { name: "AI Alignment @ Illinois", url: "https://aialignmentillinois.org/" },
 ];
 
+export const partners = [{ name: "Alignment Journal", url: "https://alignmentjournal.org/" }];
+
 export const contacts = ["jialingjiao@uchicago.edu"];
