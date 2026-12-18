@@ -290,6 +290,11 @@ const FirstEdition = () => (
       <div className="prose">
         <p>{firstEdition.summary}</p>
         <p>{firstEdition.changes}</p>
+        <p>
+          <a className="text-link" href={firstEdition.archiveUrl}>
+            {firstEdition.archiveLabel} <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </div>
       <blockquote className="quote">
         <p>“{firstEdition.quote}”</p>
@@ -340,21 +345,22 @@ const Footer = () => (
           </p>
         ))}
       </div>
-      {(event.manifundUrl || event.lessWrongUrl) && (
-        <div>
-          <p className="footer-title">Follow along</p>
-          {event.manifundUrl && (
-            <p>
-              <a href={event.manifundUrl}>Manifund</a>
-            </p>
-          )}
-          {event.lessWrongUrl && (
-            <p>
-              <a href={event.lessWrongUrl}>LessWrong announcement</a>
-            </p>
-          )}
-        </div>
-      )}
+      <div>
+        <p className="footer-title">More</p>
+        <p>
+          <a href={firstEdition.archiveUrl}>{firstEdition.archiveFooterLabel}</a>
+        </p>
+        {event.manifundUrl && (
+          <p>
+            <a href={event.manifundUrl}>Manifund</a>
+          </p>
+        )}
+        {event.lessWrongUrl && (
+          <p>
+            <a href={event.lessWrongUrl}>LessWrong announcement</a>
+          </p>
+        )}
+      </div>
     </div>
     <div className="container footer-bottom">
       <p>&copy; 2026 Chicago Symposium on AI Alignment</p>

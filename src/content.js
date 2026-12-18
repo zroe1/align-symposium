@@ -218,6 +218,10 @@ export const firstEdition = {
   quoteSource: "2025 attendee",
   changes:
     "Attendees asked for more technical depth, joint project work and one-on-one time. This edition responds with reviewed research submissions, a two-room format, collaborator cohorts, app-booked meetings and faculty-focused programming.",
+  // The 2025 website is kept as a static copy in public/2025.
+  archiveUrl: "/2025/",
+  archiveLabel: "Visit the 2025 symposium website",
+  archiveFooterLabel: "2025 symposium website",
 };
 
 export const faq = [

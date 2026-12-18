@@ -577,6 +577,12 @@
   margin: 0 0 12px;
 }
 
+.text-link {
+  color: var(--maroon);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 .quote cite {
   font-style: normal;
   color: var(--muted);
