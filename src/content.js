@@ -188,6 +188,7 @@ export const afterEvent = [
 // Confirmed only. Add people here once they accept.
 export const metaReviewers = [
   { name: "Kate Donahue", role: "Value Alignment", affiliation: "UIUC Computer Science" },
+  { name: "Rainer Engelken", role: "Learning Dynamics", affiliation: "UIUC Electrical & Computer Engineering" },
   { name: "Haohan Wang", role: "Robustness", affiliation: "UIUC Computer Science" },
   { name: "Paul Rapoport", role: "Agent Foundations", affiliation: "UChicago / MATS" },
   { name: "Zephaniah Roe", role: "Open Track", affiliation: "UChicago XLab" },
