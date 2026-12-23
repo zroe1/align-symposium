@@ -1,6 +1,8 @@
 // All site text lives here. Edit this file to update names, dates and links.
 
 export const event = {
+  // Shown in a bar at the very top of the page. Leave empty to hide the bar.
+  statusLabel: "Tentative plan",
   name: "Chicago Symposium on AI Alignment",
   edition: "Second edition of the Chicago Symposium on Transformative AI",
   summary:
