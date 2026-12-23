@@ -1,6 +1,8 @@
 // All site text lives here. Edit this file to update names, dates and links.
 
 export const event = {
+  // Shown in a bar at the very top of the page. Leave empty to hide the bar.
+  statusLabel: "Tentative plan",
   name: "Chicago Symposium on AI Alignment",
   edition: "Second edition of the Chicago Symposium on Transformative AI",
   summary:
@@ -188,6 +190,7 @@ export const afterEvent = [
 // Confirmed only. Add people here once they accept.
 export const metaReviewers = [
   { name: "Kate Donahue", role: "Value Alignment", affiliation: "UIUC Computer Science" },
+  { name: "Rainer Engelken", role: "Learning Dynamics", affiliation: "UIUC Electrical & Computer Engineering" },
   { name: "Haohan Wang", role: "Robustness", affiliation: "UIUC Computer Science" },
   { name: "Paul Rapoport", role: "Agent Foundations", affiliation: "UChicago / MATS" },
   { name: "Zephaniah Roe", role: "Open Track", affiliation: "UChicago XLab" },

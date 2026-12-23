@@ -371,6 +371,7 @@ const Footer = () => (
 function App() {
   return (
     <>
+      {event.statusLabel && <p className="status-bar">{event.statusLabel}</p>}
       <Nav />
       <Hero />
       <Glance />
