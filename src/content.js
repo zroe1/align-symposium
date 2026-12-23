@@ -6,10 +6,10 @@ export const event = {
   name: "Chicago Symposium on AI Alignment",
   edition: "Second edition of the Chicago Symposium on Transformative AI",
   summary:
-    "A three-day regional research symposium catalyzing collaborations and projects in AI alignment, bringing together professors, graduate researchers, industry researchers and undergraduates from across the Midwest.",
+    "A three-day research symposium catalyzing collaborations and projects in AI alignment, bringing together professors, graduate and undergraduate researchers, independent researchers, nonprofits and AI labs from the Midwest and beyond.",
   when: "May 2027, Friday to Sunday",
   where: "David Rubenstein Forum, University of Chicago",
-  who: "120 to 180 researchers: faculty, graduate students, industry researchers and undergraduates",
+  who: "120 to 180 university, nonprofit, lab and independent researchers, about half from the Midwest",
   // Leave a URL empty to hide its button.
   submissionsUrl: "",
   submissionsNote: "The call for submissions opens in January 2027.",
@@ -18,8 +18,8 @@ export const event = {
 };
 
 export const mission = [
-  "Researchers in the Midwest's technical graduate programs, AI labs, safety organizations and faculty appointments need a venue to find collaborators and accelerate alignment research. We need more researchers working on alignment today as a counterbalance to the race for capabilities.",
-  "UIUC and the University of Chicago bring complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting these researchers with concrete alignment problems, the symposium aims to turn ideas into real collaborations, rigorous experiments and frontier-applicable methods.",
+  "Alignment researchers are spread across graduate programs, faculty appointments, AI labs, nonprofits and independent work, and they need a venue to find collaborators and accelerate their research. We need more researchers working on alignment today as a counterbalance to the race for capabilities.",
+  "Our host universities, UIUC and the University of Chicago, bring complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that research base with independent researchers, nonprofits and labs from anywhere, the symposium aims to turn alignment ideas into real collaborations, rigorous experiments and frontier-applicable methods.",
   "Our scope is AI alignment: understanding and shaping AI systems' goals, motivations and behavior so that they remain aligned with human volition. We recognize the complementary role of control methods, but as systems approach and surpass the capabilities of their overseers, control alone may not be enough. We want research on how alignment can be established and preserved through training, adaptation and self-improvement.",
 ];
 
@@ -230,7 +230,7 @@ export const firstEdition = {
 export const faq = [
   {
     q: "Who should attend?",
-    a: "Researchers working on AI alignment or bringing expertise from adjacent fields: faculty, postdocs, graduate students, undergraduates and industry researchers. Most attendees come from UIUC, UChicago and other Midwest universities and AI safety groups, alongside invited speakers, reviewers and funders.",
+    a: "Researchers working on AI alignment or bringing expertise from adjacent fields: faculty, postdocs, graduate students, undergraduates, independent researchers, and people at nonprofits and AI labs. You don't need to be based in the Midwest. We plan for roughly half of the places to go to UIUC, UChicago and other Midwest institutions, and the rest to people from elsewhere. Invited speakers, reviewers and funders will be there too.",
   },
   {
     q: "I'm new to alignment but strong in math, physics or economics. Is this for me?",
