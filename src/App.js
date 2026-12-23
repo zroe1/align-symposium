@@ -126,7 +126,7 @@ const Glance = () => (
 );
 
 const About = () => (
-  <Section id="about" eyebrow="Why this symposium" title="A Midwest hub for alignment research">
+  <Section id="about" eyebrow="Why this symposium" title="Building a hub for alignment research">
     <div className="about-grid">
       <div className="prose">
         {mission.map((p, i) => (
