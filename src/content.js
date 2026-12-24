@@ -19,7 +19,7 @@ export const event = {
 
 export const mission = [
   "Alignment researchers spread across graduate programs, faculty appointments, AI labs, nonprofits, and independent work need a venue to find collaborators and accelerate their research. We need more researchers working on alignment today as a counterbalance to the race for capabilities.",
-  "Our host universities, UIUC and the University of Chicago, bring complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that base with independent researchers, nonprofit, and labs, the symposium aims to catalyze alignment research ideas into real collaborations, rigorous experiments and frontier-applicable methods.",
+  "Our host universities, UIUC and the University of Chicago, bring complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that base with independent researchers, nonprofits, and labs, the symposium aims to catalyze alignment research ideas into real collaborations, rigorous experiments and frontier-applicable methods.",
   "Our scope is AI alignment: understanding and shaping AI systems' goals, motivations and behavior so that they remain aligned with human volition. We recognize the complementary role of control methods, but as systems approach and surpass the capabilities of their overseers, control alone may not be enough. We want to research how alignment can be established and preserved across training, scaling, and, in the most challenging case, self-improvement.",
 ];
 
@@ -91,8 +91,13 @@ export const tracks = [
     name: "Open Track",
     art: "open",
     description:
-      "Alignment research that does not fall under the other three tracks. Alignment metascience and replications are welcome here.",
-    topics: [],
+      "Alignment research that does not fall under the other three tracks.",
+    topics: [
+      "alignment metascience",
+      "replications",
+      "evals",
+      "miscellaneous alignment research",
+    ],
   },
 ];
 
