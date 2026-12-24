@@ -96,6 +96,7 @@ export const tracks = [
       "alignment metascience",
       "replications",
       "evals",
+      "model welfare",
       "miscellaneous alignment research",
     ],
   },
