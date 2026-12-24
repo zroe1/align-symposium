@@ -6,7 +6,7 @@ export const event = {
   name: "Chicago Symposium on AI Alignment",
   edition: "Second edition of the Chicago Symposium on Transformative AI",
   summary:
-    "A three-day research symposium catalyzing collaborations and projects in AI alignment, bringing together professors, graduate and undergraduate researchers, independent researchers, nonprofits and AI labs from the Midwest and beyond.",
+    "A three-day research symposium catalyzing research collaborations and ideas in AI alignment, bringing together faculty, graduate, undergraduate, and independent researchers, along with nonprofits and AI labs from the Midwest and beyond.",
   when: "May 2027, Friday to Sunday",
   where: "David Rubenstein Forum, University of Chicago",
   who: "120 to 180 university, nonprofit, lab and independent researchers, about half from the Midwest",
@@ -18,9 +18,9 @@ export const event = {
 };
 
 export const mission = [
-  "Alignment researchers are spread across graduate programs, faculty appointments, AI labs, nonprofits and independent work, and they need a venue to find collaborators and accelerate their research. We need more researchers working on alignment today as a counterbalance to the race for capabilities.",
-  "Our host universities, UIUC and the University of Chicago, bring complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that research base with independent researchers, nonprofits and labs from anywhere, the symposium aims to turn alignment ideas into real collaborations, rigorous experiments and frontier-applicable methods.",
-  "Our scope is AI alignment: understanding and shaping AI systems' goals, motivations and behavior so that they remain aligned with human volition. We recognize the complementary role of control methods, but as systems approach and surpass the capabilities of their overseers, control alone may not be enough. We want research on how alignment can be established and preserved through training, adaptation and self-improvement.",
+  "Alignment researchers spread across graduate programs, faculty appointments, AI labs, nonprofits, and independent work need a venue to find collaborators and accelerate their research. We need more researchers working on alignment today as a counterbalance to the race for capabilities.",
+  "Our host universities, UIUC and the University of Chicago, bring complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that base with independent researchers, nonprofit, and labs, the symposium aims to catalyze alignment research ideas into real collaborations, rigorous experiments and frontier-applicable methods.",
+  "Our scope is AI alignment: understanding and shaping AI systems' goals, motivations and behavior so that they remain aligned with human volition. We recognize the complementary role of control methods, but as systems approach and surpass the capabilities of their overseers, control alone may not be enough. We want to research how alignment can be established and preserved across training, scaling, and, in the most challenging case, self-improvement.",
 ];
 
 export const tracksIntro =
