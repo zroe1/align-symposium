@@ -199,6 +199,8 @@ export const metaReviewers = [
   { name: "Rainer Engelken", role: "Learning Dynamics", affiliation: "UIUC Electrical & Computer Engineering" },
   { name: "Haohan Wang", role: "Robustness", affiliation: "UIUC Computer Science" },
   { name: "Paul Rapoport", role: "Agent Foundations", affiliation: "UChicago / MATS" },
+  { name: "Aydin Mohseni", role: "Value Alignment & Agent Foundations", affiliation: "CMU / ∃xProof AI" },
+  { name: "Daniel Herrmann", role: "Interpretability", affiliation: "UNC / ∃xProof AI" },
   { name: "Zephaniah Roe", role: "Open Track", affiliation: "UChicago XLab" },
   { name: "Dan MacKinlay", role: "Meta-review setup", affiliation: "Alignment Journal" },
 ];
