@@ -9,7 +9,7 @@ export const event = {
     "A three-day research symposium catalyzing research collaborations and ideas in AI alignment, bringing together faculty, graduate, undergraduate, and independent researchers, along with nonprofits and AI labs from the Midwest and beyond.",
   when: "May 2027, Friday to Sunday",
   where: "David Rubenstein Forum, University of Chicago",
-  who: "120 to 180 researchers, about half from the Midwest",
+  who: "120 to 180 researchers",
   // Paste the interest form's link here. While it is empty, "Register interest" opens an email to the contacts below.
   interestFormUrl: "https://forms.gle/QoD6zw2k3sDx5jt6A",
   // Leave a URL empty to hide its button.
@@ -19,10 +19,27 @@ export const event = {
   lessWrongUrl: "",
 };
 
+// Disclaimers at the bottom of the page. In the header, a star after the date, venue and headcount links to each one.
+// Delete a note to remove its star too.
+export const notes = {
+  when: {
+    label: "Date",
+    text: "We're planning for a weekend in May 2027. The symposium will be confirmed once funding and venue agreements are final, so please wait for our confirmation before booking travel.",
+  },
+  where: {
+    label: "Venue",
+    text: "The Rubenstein Forum is our planned venue. The booking isn't final yet.",
+  },
+  who: {
+    label: "Attendance",
+    text: "120 to 180 is our planning range and depends on funding. It also counts organizers, sponsors and funders.",
+  },
+};
+
 export const mission = [
-  "Alignment researchers spread across graduate programs, faculty appointments, AI labs, nonprofits, and independent work need a venue to find collaborators and accelerate their research. We need more researchers working on alignment today as a counterbalance to the race for capabilities.",
-  "Our hosts, the Siebel School of Computing and Data Science and UChicago XLab, draw on complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that base with independent researchers, nonprofits, and labs, the symposium aims to catalyze alignment research ideas into real collaborations, rigorous experiments and frontier-applicable methods. We are also creating an alignment-centered review process for full papers, research plans and representative work, so that alignment research is judged on its own terms.",
-  "Our scope is AI alignment: understanding and shaping AI systems' goals, motivations and behavior so that they remain aligned with human volition. We recognize the complementary role of control methods, but as systems approach and surpass the capabilities of their overseers, control alone may not be enough. We want to research how alignment can be established and preserved across training, scaling, and, in the most challenging case, self-improvement.",
+  "Alignment researchers spread across graduate programs, faculty appointments, AI labs, nonprofits, and independent work need a venue to find collaborators and accelerate their research.",
+  "Our hosts, the Siebel School of Computing and Data Science and UChicago XLab, draw on complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that base with independent researchers, nonprofits, and labs, the symposium aims to catalyze alignment research ideas into real collaborations, rigorous experiments and frontier-applicable methods. We're also designing an alignment-focused review process for full papers, research plans, and representative work.",
+  "Our scope is AI alignment: understanding and shaping AI systems' goals, motivations and behavior so that they remain aligned with human volition. We want to research how alignment can be established and preserved across training, scaling, and, in the most challenging case, self-improvement.",
 ];
 
 export const tracksIntro =
@@ -241,7 +258,8 @@ export const partners = [
 export const firstEdition = {
   summary:
     "The first Chicago Symposium, on Transformative AI, was held in March 2025 at the Rubenstein Forum for about 50 undergraduates, industry professionals and speakers. 92% of survey respondents reported progress in their AI world models, research directions, next steps, or connections with peers and mentors.",
-  quote: "I think I've recovered the magic that initially drew me to AI.",
+  quote:
+    "The symposium was generally pretty transformative for both my overarching picture and filling in the details for subgoals/local maxima to pursue. … I think I've recovered the magic that initially drew me to AI.",
   quoteSource: "2025 attendee",
   changes:
     "Attendees asked for more technical depth, joint project work and one-on-one time. This edition responds with reviewed research submissions, a two-room format, collaborator cohorts, app-booked meetings and faculty-focused programming.",
