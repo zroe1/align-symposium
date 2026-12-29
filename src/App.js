@@ -4,6 +4,7 @@ import forum from "./assets/forum.jpg";
 import TrackArt from "./TrackArt";
 import {
   event,
+  notes,
   mission,
   tracksIntro,
   tracks,
@@ -79,6 +80,14 @@ const Nav = () => {
   );
 };
 
+// The star after a fact in the header. It leads to that fact's disclaimer in the footer.
+const NoteStar = ({ id }) =>
+  notes[id] ? (
+    <a className="note-star" href={`#note-${id}`} aria-label={`${notes[id].label} disclaimer`}>
+      *
+    </a>
+  ) : null;
+
 const Hero = () => (
   <header id="top" className="hero">
     <div className="container">
@@ -86,9 +95,12 @@ const Hero = () => (
       <h1 className="hero-title">{event.name}</h1>
       <p className="hero-summary">{event.summary}</p>
       <ul className="hero-meta">
-        <li>{event.when}</li>
-        <li>{event.where}</li>
-        <li>{event.who}</li>
+        {["when", "where", "who"].map((id) => (
+          <li key={id}>
+            {event[id]}
+            <NoteStar id={id} />
+          </li>
+        ))}
       </ul>
       <div className="hero-actions">
         <a className="button button-primary" href={event.submissionsUrl || interestUrl}>
@@ -117,7 +129,10 @@ const About = () => (
         ))}
       </div>
       <figure className="about-figure">
-        <img src={forum} alt="The David Rubenstein Forum at the University of Chicago, lit up at dusk" />
+        <img
+          src={forum}
+          alt="The David Rubenstein Forum at sunset, with Rockefeller Chapel and the downtown Chicago skyline behind it"
+        />
         <figcaption>The David Rubenstein Forum, home of the first symposium in 2025. Photo: Brett Beyer.</figcaption>
       </figure>
     </div>
@@ -374,8 +389,19 @@ const Footer = () => (
         )}
       </div>
     </div>
+    <div className="container footer-grid footer-notes">
+      {Object.entries(notes).map(([id, note]) => (
+        <div key={id} id={`note-${id}`} className="footer-note">
+          <p className="footer-title">* {note.label}</p>
+          <p>{note.text}</p>
+        </div>
+      ))}
+    </div>
     <div className="container footer-bottom">
       <p>&copy; 2026 Chicago Symposium on AI Alignment</p>
+      <p>
+        <a href="#top">Back to top</a>
+      </p>
     </div>
   </footer>
 );
