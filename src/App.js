@@ -303,7 +303,7 @@ const FirstEdition = () => (
   </Section>
 );
 
-const FAQItem = ({ q, a }) => {
+const FAQItem = ({ q, a, link }) => {
   const [open, setOpen] = useState(false);
   return (
     <div className="faq-item">
@@ -313,7 +313,20 @@ const FAQItem = ({ q, a }) => {
           {open ? "−" : "+"}
         </span>
       </button>
-      {open && <p className="faq-a">{a}</p>}
+      {open && (
+        <p className="faq-a">
+          {a}
+          {link && (
+            <>
+              {" "}
+              <a className="text-link" href={link.url}>
+                {link.text}
+              </a>
+              .
+            </>
+          )}
+        </p>
+      )}
     </div>
   );
 };

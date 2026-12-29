@@ -11,7 +11,7 @@ export const event = {
   where: "David Rubenstein Forum, University of Chicago",
   who: "120 to 180 researchers, about half from the Midwest",
   // Paste the interest form's link here. While it is empty, "Register interest" opens an email to the contacts below.
-  interestFormUrl: "",
+  interestFormUrl: "https://forms.gle/QoD6zw2k3sDx5jt6A",
   // Leave a URL empty to hide its button.
   submissionsUrl: "",
   submissionsNote: "The call for submissions opens in January 2027.",
@@ -251,10 +251,18 @@ export const firstEdition = {
   archiveFooterLabel: "2025 symposium website",
 };
 
+// An answer with a link ends in link.text and a period.
+const interestForm = { text: "interest form", url: event.interestFormUrl };
+
 export const faq = [
   {
     q: "Who should attend?",
     a: "Researchers working on AI alignment or bringing expertise from adjacent fields: faculty, postdocs, graduate students, undergraduates, independent researchers, and people at nonprofits and AI labs. You don't need to be based in the Midwest. We plan for roughly half of the places to go to UIUC, UChicago and other Midwest institutions, and the rest to people from elsewhere. Invited speakers, reviewers and funders will be there too.",
+  },
+  {
+    q: "Do I need to submit something to attend?",
+    a: "Yes, unless you are coming as an invited speaker, reviewer, funder, sponsor or volunteer. You can submit a full paper, a research plan abstract or, if you are faculty or a senior researcher, representative work. If you are not sure which fits, tell us in the",
+    link: interestForm,
   },
   {
     q: "I'm new to alignment but strong in math, physics or economics. Is this for me?",
@@ -270,7 +278,8 @@ export const faq = [
   },
   {
     q: "How do I get involved as an organizer or reviewer?",
-    a: "Email the organizers below. Volunteer organizers are mostly students who run university AI safety groups.",
+    a: "Volunteer organizers are mostly students who run university AI safety groups. To help or to review, email the organizers below or fill in the",
+    link: interestForm,
   },
 ];
 
