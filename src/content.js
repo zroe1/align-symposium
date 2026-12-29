@@ -162,9 +162,9 @@ export const review = {
 // Tentative; update as dates are confirmed.
 export const dates = [
   { date: "Jan 2027", label: "Call for research submissions opens" },
-  { date: "Mar 1, 2027", label: "Submission deadline" },
-  { date: "Mar 2027", label: "Review period" },
-  { date: "Mar 22, 2027", label: "Final decisions" },
+  { date: "Mar 15, 2027", label: "Submission deadline" },
+  { date: "Mar to Apr 2027", label: "Review period" },
+  { date: "Apr 2027", label: "Final decisions" },
   { date: "May 2027", label: "Symposium at the Rubenstein Forum" },
 ];
 
@@ -238,9 +238,9 @@ export const metaReviewers = [
 ];
 
 export const organizers = [
-  { name: "Evan Coats", role: "General Chair", affiliation: "UIUC Siebel School" },
+  { name: "Evan Coats", role: "Co-Chair", affiliation: "UIUC Siebel School" },
   { name: "Jo Jiao", role: "Co-Chair", affiliation: "UChicago XLab; organizer of the first symposium" },
-  { name: "Chirag Rastogi", role: "Co-Chair", affiliation: "UIUC Siebel School" },
+  { name: "Chirag Rastogi", role: "Lead Organizer", affiliation: "UIUC Siebel School" },
   { name: "Madeleine Hoffman", role: "Lead Organizer", affiliation: "UChicago XLab" },
   { name: "Veronica Gordi", role: "Outreach Lead" },
 ];
