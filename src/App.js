@@ -25,8 +25,8 @@ const navLinks = [
   ["About", "about"],
   ["Tracks", "tracks"],
   ["Submit", "submit"],
-  ["Program", "program"],
   ["People", "people"],
+  ["Program", "program"],
   ["FAQ", "faq"],
 ];
 
@@ -227,7 +227,7 @@ const Program = () => (
 );
 
 const AfterEvent = () => (
-  <Section eyebrow="Beyond the weekend" title="From ideas to funded research">
+  <Section tone="tint" eyebrow="Beyond the weekend" title="From ideas to funded research">
     <div className="after-grid">
       {afterEvent.map((item) => (
         <article key={item.name} className="after-item">
@@ -276,6 +276,7 @@ const People = () => (
           {partners.map((p) => (
             <li key={p.name}>
               <a href={p.url}>{p.name}</a>
+              <span>{p.role}</span>
             </li>
           ))}
         </ul>
@@ -379,9 +380,9 @@ function App() {
         <About />
         <Tracks />
         <Submit />
+        <People />
         <Program />
         <AfterEvent />
-        <People />
         <FirstEdition />
         <FAQ />
       </main>
