@@ -8,7 +8,7 @@ import {
   tracksIntro,
   tracks,
   routes,
-  submissionNotes,
+  review,
   dates,
   program,
   afterEvent,
@@ -19,7 +19,15 @@ import {
   firstEdition,
   faq,
   contacts,
+  interestEmail,
 } from "./content";
+
+// The interest form once there is one; until then, an email with the same questions.
+const interestUrl =
+  event.interestFormUrl ||
+  `mailto:${contacts[0]}?cc=${contacts.slice(1).join(",")}&subject=${encodeURIComponent(
+    interestEmail.subject
+  )}&body=${encodeURIComponent(interestEmail.lines.join("\r\n\r\n"))}`;
 
 const navLinks = [
   ["About", "about"],
@@ -73,29 +81,21 @@ const Nav = () => {
 
 const Hero = () => (
   <header id="top" className="hero">
-    <div className="container hero-inner">
+    <div className="container">
       <p className="hero-edition">{event.edition}</p>
       <h1 className="hero-title">{event.name}</h1>
       <p className="hero-summary">{event.summary}</p>
-      <p className="hero-meta">
-        <span>{event.when}</span>
-        <span className="hero-dot" aria-hidden="true">
-          ·
-        </span>
-        <span>{event.where}</span>
-      </p>
+      <ul className="hero-meta">
+        <li>{event.when}</li>
+        <li>{event.where}</li>
+        <li>{event.who}</li>
+      </ul>
       <div className="hero-actions">
-        {event.submissionsUrl ? (
-          <a className="button button-primary" href={event.submissionsUrl}>
-            Submit your research
-          </a>
-        ) : (
-          <a className="button button-primary" href="#submit">
-            How to submit
-          </a>
-        )}
-        <a className="button button-ghost" href="#tracks">
-          Explore the tracks
+        <a className="button button-primary" href={event.submissionsUrl || interestUrl}>
+          {event.submissionsUrl ? "Submit your research" : "Register interest"}
+        </a>
+        <a className="button button-ghost" href={event.submissionsUrl ? interestUrl : "#submit"}>
+          {event.submissionsUrl ? "Register interest" : "How to submit"}
         </a>
         {event.manifundUrl && (
           <a className="button button-ghost" href={event.manifundUrl}>
@@ -108,23 +108,6 @@ const Hero = () => (
   </header>
 );
 
-const Glance = () => (
-  <div className="glance">
-    <div className="container glance-grid">
-      {[
-        ["When", event.when],
-        ["Where", event.where],
-        ["Who", event.who],
-      ].map(([label, value]) => (
-        <div key={label} className="glance-item">
-          <p className="glance-label">{label}</p>
-          <p className="glance-value">{value}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
 const About = () => (
   <Section id="about" eyebrow="Why this symposium" title="Creating a hub for alignment research">
     <div className="about-grid">
@@ -134,8 +117,8 @@ const About = () => (
         ))}
       </div>
       <figure className="about-figure">
-        <img src={forum} alt="The David Rubenstein Forum at the University of Chicago" />
-        <figcaption>The David Rubenstein Forum, home of the first symposium in 2025.</figcaption>
+        <img src={forum} alt="The David Rubenstein Forum at the University of Chicago, lit up at dusk" />
+        <figcaption>The David Rubenstein Forum, home of the first symposium in 2025. Photo: Brett Beyer.</figcaption>
       </figure>
     </div>
   </Section>
@@ -148,16 +131,18 @@ const Tracks = () => (
       {tracks.map((track, i) => (
         <article key={track.name} className="card track-card">
           <TrackArt kind={track.art} />
-          <p className="track-number">{i < 3 ? `Track ${i + 1}` : "Plus"}</p>
-          <h3>{track.name}</h3>
-          <p>{track.description}</p>
-          {track.topics.length > 0 && (
-            <ul className="tags" aria-label={`${track.name} topics`}>
-              {track.topics.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          )}
+          <div className="track-body">
+            <p className="track-number">{i < 3 ? `Track ${i + 1}` : "Plus"}</p>
+            <h3>{track.name}</h3>
+            <p>{track.description}</p>
+            {track.topics.length > 0 && (
+              <ul className="track-topics" aria-label={`${track.name} topics`}>
+                {track.topics.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </article>
       ))}
     </div>
@@ -178,9 +163,17 @@ const Submit = () => (
     </div>
     <div className="submit-lower">
       <div>
-        <h3 className="subhead">Review</h3>
+        <h3 className="subhead">{review.title}</h3>
+        <p>{review.intro}</p>
         <ul className="bullets">
-          {submissionNotes.map((n) => (
+          <li>
+            {review.papers.text}{" "}
+            <a className="text-link" href={review.papers.url}>
+              {review.papers.linkText}
+            </a>
+            .
+          </li>
+          {review.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
         </ul>
@@ -189,7 +182,12 @@ const Submit = () => (
             Submit your research
           </a>
         ) : (
-          <p className="callout">{event.submissionsNote}</p>
+          <div className="submit-actions">
+            <p className="callout">{event.submissionsNote}</p>
+            <a className="button button-primary" href={interestUrl}>
+              Register interest
+            </a>
+          </div>
         )}
       </div>
       <div>
@@ -245,7 +243,7 @@ const PersonGrid = ({ people }) => (
       <div key={p.name} className="person">
         <p className="person-name">{p.name}</p>
         <p className="person-role">{p.role}</p>
-        <p className="person-affiliation">{p.affiliation}</p>
+        {p.affiliation && <p className="person-affiliation">{p.affiliation}</p>}
       </div>
     ))}
   </div>
@@ -305,7 +303,7 @@ const FirstEdition = () => (
   </Section>
 );
 
-const FAQItem = ({ q, a }) => {
+const FAQItem = ({ q, a, link }) => {
   const [open, setOpen] = useState(false);
   return (
     <div className="faq-item">
@@ -315,7 +313,20 @@ const FAQItem = ({ q, a }) => {
           {open ? "−" : "+"}
         </span>
       </button>
-      {open && <p className="faq-a">{a}</p>}
+      {open && (
+        <p className="faq-a">
+          {a}
+          {link && (
+            <>
+              {" "}
+              <a className="text-link" href={link.url}>
+                {link.text}
+              </a>
+              .
+            </>
+          )}
+        </p>
+      )}
     </div>
   );
 };
@@ -375,7 +386,6 @@ function App() {
       {event.statusLabel && <p className="status-bar">{event.statusLabel}</p>}
       <Nav />
       <Hero />
-      <Glance />
       <main>
         <About />
         <Tracks />

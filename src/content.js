@@ -9,7 +9,9 @@ export const event = {
     "A three-day research symposium catalyzing research collaborations and ideas in AI alignment, bringing together faculty, graduate, undergraduate, and independent researchers, along with nonprofits and AI labs from the Midwest and beyond.",
   when: "May 2027, Friday to Sunday",
   where: "David Rubenstein Forum, University of Chicago",
-  who: "120 to 180 university, nonprofit, lab and independent researchers, about half from the Midwest",
+  who: "120 to 180 researchers, about half from the Midwest",
+  // Paste the interest form's link here. While it is empty, "Register interest" opens an email to the contacts below.
+  interestFormUrl: "https://forms.gle/QoD6zw2k3sDx5jt6A",
   // Leave a URL empty to hide its button.
   submissionsUrl: "",
   submissionsNote: "The call for submissions opens in January 2027.",
@@ -19,7 +21,7 @@ export const event = {
 
 export const mission = [
   "Alignment researchers spread across graduate programs, faculty appointments, AI labs, nonprofits, and independent work need a venue to find collaborators and accelerate their research. We need more researchers working on alignment today as a counterbalance to the race for capabilities.",
-  "Our hosts, the Siebel School of Computing and Data Science and UChicago XLab, draw on complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that base with independent researchers, nonprofits, and labs, the symposium aims to catalyze alignment research ideas into real collaborations, rigorous experiments and frontier-applicable methods.",
+  "Our hosts, the Siebel School of Computing and Data Science and UChicago XLab, draw on complementary strengths in computer science, engineering, mathematics, physics and economics. By connecting that base with independent researchers, nonprofits, and labs, the symposium aims to catalyze alignment research ideas into real collaborations, rigorous experiments and frontier-applicable methods. We are also creating an alignment-centered review process for full papers, research plans and representative work, so that alignment research is judged on its own terms.",
   "Our scope is AI alignment: understanding and shaping AI systems' goals, motivations and behavior so that they remain aligned with human volition. We recognize the complementary role of control methods, but as systems approach and surpass the capabilities of their overseers, control alone may not be enough. We want to research how alignment can be established and preserved across training, scaling, and, in the most challenging case, self-improvement.",
 ];
 
@@ -125,17 +127,26 @@ export const routes = [
   },
 ];
 
-export const submissionNotes = [
-  "Research plan abstracts are judged on whether the theory of change is worth the resources, whether the plan can reach it, and whether the resources and collaborators fit the setup.",
-  "Idea archive entries are non-archival, like a conference workshop, so they do not use up publication rights.",
-  "Every submission states which of five levels of AI use occurred in the research.",
-];
+export const review = {
+  title: "An alignment-centered review process",
+  intro: "We judge submissions on what they contribute to alignment, not on gains in capabilities.",
+  // Full papers only. The link goes on linkText.
+  papers: {
+    text: "For full papers, our review and AI-use policies will be adapted from the",
+    linkText: "Alignment Journal's guide for reviewers",
+    url: "https://www.alignmentjournal.org/open/guide-for-reviewers",
+  },
+  notes: [
+    "Research plan abstracts are judged on whether the theory of change is worth the resources, whether the plan can reach it, and whether the resources and collaborators fit the setup.",
+    "Idea archive entries are non-archival, like a conference workshop, so they do not use up publication rights.",
+  ],
+};
 
 // Tentative; update as dates are confirmed.
 export const dates = [
   { date: "Jan 2027", label: "Call for research submissions opens" },
-  { date: "Feb 1, 2027", label: "Submission deadline" },
-  { date: "Feb to Mar 2027", label: "Review and response period" },
+  { date: "Mar 1, 2027", label: "Submission deadline" },
+  { date: "Mar 2027", label: "Review period" },
   { date: "Mar 22, 2027", label: "Final decisions" },
   { date: "May 2027", label: "Symposium at the Rubenstein Forum" },
 ];
@@ -181,7 +192,7 @@ export const afterEvent = [
   {
     name: "Alignment Theory Hub Seed Fund",
     description:
-      "The most promising reviewed projects from student researchers in each track can receive funding, compute and research oversight through UChicago XLab, to keep collaborations going after the symposium.",
+      "Pending funding, the most promising reviewed projects from student researchers in each track can receive seed grants, compute and research oversight through UChicago XLab, to keep collaborations going after the symposium.",
   },
   {
     name: "Funder workshops",
@@ -197,23 +208,24 @@ export const afterEvent = [
 
 // Confirmed only. Add people here once they accept.
 export const metaReviewers = [
-  { name: "Kate Donahue", role: "Value Alignment", affiliation: "UIUC Computer Science" },
+  { name: "Daniel Herrmann", role: "Interpretability", affiliation: "UNC / ∃xProof AI" },
   { name: "Rainer Engelken", role: "Learning Dynamics", affiliation: "UIUC Electrical & Computer Engineering" },
-  { name: "Haohan Wang", role: "Robustness", affiliation: "UIUC Computer Science" },
+  { name: "Aydin Mohseni", role: "Value Alignment", affiliation: "CMU / ∃xProof AI" },
+  { name: "Kate Donahue", role: "Value Alignment", affiliation: "UIUC Computer Science" },
   { name: "Abram Demski", role: "Agent Foundations", affiliation: "Resolution" },
   { name: "Paul Rapoport", role: "Agent Foundations", affiliation: "UChicago / MATS" },
-  { name: "Aydin Mohseni", role: "Value Alignment", affiliation: "CMU / ∃xProof AI" },
-  { name: "Daniel Herrmann", role: "Interpretability", affiliation: "UNC / ∃xProof AI" },
-  { name: "Dan MacKinlay", role: "Meta-review setup", affiliation: "Alignment Journal" },
-  { name: "Zephaniah Roe", role: "Open Track: Replications", affiliation: "UChicago XLab" },
+  { name: "Haohan Wang", role: "Robustness", affiliation: "UIUC Information Sciences" },
   { name: "Nalin Wadhwa", role: "Scalable Oversight: Formal Verification", affiliation: "UIUC Computer Science" },
+  { name: "Zephaniah Roe", role: "Open Track: Replications", affiliation: "UChicago XLab" },
+  { name: "Dan MacKinlay", role: "Meta-review setup", affiliation: "Alignment Journal" },
 ];
 
 export const organizers = [
   { name: "Evan Coats", role: "General Chair", affiliation: "UIUC Siebel School" },
   { name: "Jo Jiao", role: "Co-Chair", affiliation: "UChicago XLab; organizer of the first symposium" },
-  { name: "Chirag Rastogi", role: "Outreach Lead", affiliation: "UIUC" },
-  { name: "Madeleine Hoffman", role: "Lead Organizer & Research Manager", affiliation: "UChicago XLab" },
+  { name: "Chirag Rastogi", role: "Co-Chair", affiliation: "UIUC Siebel School" },
+  { name: "Madeleine Hoffman", role: "Lead Organizer", affiliation: "UChicago XLab" },
+  { name: "Veronica Gordi", role: "Outreach Lead" },
 ];
 
 export const hosts = [
@@ -222,15 +234,14 @@ export const hosts = [
 ];
 
 export const partners = [
-  { name: "FAR.AI", role: "Organizing partner", url: "https://www.far.ai/" },
   { name: "Alignment Journal", role: "Partner", url: "https://alignmentjournal.org/" },
+  { name: "FAR.AI", role: "Event Coordination", url: "https://www.far.ai/" },
 ];
 
 export const firstEdition = {
   summary:
     "The first Chicago Symposium, on Transformative AI, was held in March 2025 at the Rubenstein Forum for about 50 undergraduates, industry professionals and speakers. 92% of survey respondents reported progress in their AI world models, research directions, next steps, or connections with peers and mentors.",
-  quote:
-    "The symposium was generally pretty transformative for both my overarching picture and filling in the details for subgoals/local maxima to pursue. It generally created a coherent picture of how these fit together. I really enjoyed spending time with this selection of people and being completely immersed in this alternate reality. I think I've recovered the magic that initially drew me to AI.",
+  quote: "I think I've recovered the magic that initially drew me to AI.",
   quoteSource: "2025 attendee",
   changes:
     "Attendees asked for more technical depth, joint project work and one-on-one time. This edition responds with reviewed research submissions, a two-room format, collaborator cohorts, app-booked meetings and faculty-focused programming.",
@@ -240,10 +251,18 @@ export const firstEdition = {
   archiveFooterLabel: "2025 symposium website",
 };
 
+// An answer with a link ends in link.text and a period.
+const interestForm = { text: "interest form", url: event.interestFormUrl };
+
 export const faq = [
   {
     q: "Who should attend?",
     a: "Researchers working on AI alignment or bringing expertise from adjacent fields: faculty, postdocs, graduate students, undergraduates, independent researchers, and people at nonprofits and AI labs. You don't need to be based in the Midwest. We plan for roughly half of the places to go to UIUC, UChicago and other Midwest institutions, and the rest to people from elsewhere. Invited speakers, reviewers and funders will be there too.",
+  },
+  {
+    q: "Do I need to submit something to attend?",
+    a: "Yes, unless you are coming as an invited speaker, reviewer, funder, sponsor or volunteer. You can submit a full paper, a research plan abstract or, if you are faculty or a senior researcher, representative work. If you are not sure which fits, tell us in the",
+    link: interestForm,
   },
   {
     q: "I'm new to alignment but strong in math, physics or economics. Is this for me?",
@@ -259,8 +278,20 @@ export const faq = [
   },
   {
     q: "How do I get involved as an organizer or reviewer?",
-    a: "Email the organizers below. Volunteer organizers are mostly students who run university AI safety groups.",
+    a: "Volunteer organizers are mostly students who run university AI safety groups. To help or to review, email the organizers below or fill in the",
+    link: interestForm,
   },
 ];
 
 export const contacts = ["efcoats2@illinois.edu", "chiragr2@illinois.edu"];
+
+// The email that "Register interest" opens until interestFormUrl is set.
+export const interestEmail = {
+  subject: "Interest in the Chicago Symposium on AI Alignment",
+  lines: [
+    "Name:",
+    "Affiliation:",
+    "Track or research area:",
+    "How I'd like to take part (submit research, attend, review):",
+  ],
+};

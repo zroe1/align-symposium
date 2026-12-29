@@ -111,10 +111,6 @@
   text-shadow: 0 1px 16px rgba(40, 0, 10, 0.6);
 }
 
-.hero-inner {
-  max-width: 880px;
-}
-
 .hero-edition {
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -124,6 +120,7 @@
 }
 
 .hero-title {
+  max-width: 832px;
   font-size: clamp(40px, 6vw, 68px);
   font-weight: 600;
   margin: 0 0 24px;
@@ -137,15 +134,15 @@
 }
 
 .hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  list-style: none;
+  padding: 0;
   font-weight: 600;
+  line-height: 1.4;
   margin: 0 0 32px;
 }
 
-.hero-dot {
-  opacity: 0.6;
+.hero-meta li + li {
+  margin-top: 6px;
 }
 
 .hero-actions {
@@ -191,41 +188,6 @@
 
 .button-ghost:hover {
   background: rgba(255, 255, 255, 0.1);
-}
-
-/* At a glance */
-.glance {
-  background: var(--card);
-  border-bottom: 1px solid var(--line);
-}
-
-.glance-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.glance-item {
-  padding: 28px 24px;
-  border-left: 1px solid var(--line);
-}
-
-.glance-item:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.glance-label {
-  margin: 0 0 4px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--maroon);
-  font-weight: 600;
-}
-
-.glance-value {
-  margin: 0;
-  font-size: 16px;
 }
 
 /* Sections */
@@ -334,20 +296,56 @@
 
 /* Tracks */
 .track-grid {
+  --track-gap: 20px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--track-gap);
 }
 
 .track-card {
   overflow: hidden;
+  padding: 0;
 }
 
 .track-art {
   display: block;
-  width: calc(100% + 56px);
+  width: 100%;
   height: auto;
-  margin: -28px -28px 22px;
+}
+
+.track-body {
+  padding: 18px 18px 20px;
+}
+
+.track-card h3 {
+  font-size: 19px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.track-card p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.track-card .track-number {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+/* The Open Track runs under the other three, with its picture on the left. */
+.track-card:last-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: calc((100% - 2 * var(--track-gap)) / 3) 1fr;
+  column-gap: var(--track-gap);
+}
+
+.track-card:last-child .track-art {
+  height: 100%;
+  object-fit: cover;
+  object-position: left;
 }
 
 .track-number,
@@ -359,21 +357,21 @@
   color: var(--maroon);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.track-topics {
   list-style: none;
   padding: 0;
-  margin: 16px 0 0;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
-.tags li {
-  font-size: 13px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--tint);
-  color: var(--navy);
+.track-topics li {
+  display: inline;
+}
+
+.track-topics li:not(:last-child)::after {
+  content: "\00a0· ";
 }
 
 /* Submit */
@@ -407,8 +405,14 @@
   margin-bottom: 10px;
 }
 
+.submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+
 .callout {
-  display: inline-block;
   background: var(--tint);
   border-left: 4px solid var(--maroon);
   padding: 12px 16px;
@@ -583,8 +587,9 @@
 
 .quote p {
   font-family: "Source Serif 4", Georgia, serif;
-  font-size: 20px;
+  font-size: 26px;
   font-style: italic;
+  line-height: 1.4;
   margin: 0 0 12px;
 }
 
@@ -677,15 +682,23 @@
   .submit-lower,
   .first-grid,
   .org-grid,
-  .track-grid,
   .route-grid,
   .day-grid,
   .after-grid {
     grid-template-columns: 1fr;
   }
 
+  .submit-lower,
+  .org-grid {
+    row-gap: 0;
+  }
+
   .after-grid {
     gap: 28px;
+  }
+
+  .about-figure {
+    max-width: 480px;
   }
 
   /* On narrow screens the main image sits below the text instead of beside it.
@@ -734,23 +747,57 @@
     font-size: 18px;
   }
 
-  .glance-grid {
+  .section {
+    padding: 64px 0;
+  }
+
+  .track-grid {
     grid-template-columns: 1fr;
   }
 
-  .glance-item,
-  .glance-item:first-child {
-    border-left: 0;
+  .track-card:last-child {
+    display: block;
+  }
+
+  .track-card:last-child .track-art {
+    height: auto;
+  }
+
+  /* People become one compact list instead of a card each. */
+  .person-grid {
+    display: block;
+    padding: 2px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .person {
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .person + .person {
     border-top: 1px solid var(--line);
-    padding: 18px 0;
   }
 
-  .glance-item:first-child {
-    border-top: 0;
+  .person-name {
+    font-size: 17px;
+    line-height: 1.35;
   }
 
-  .section {
-    padding: 64px 0;
+  .person-role,
+  .person-affiliation {
+    display: inline;
+  }
+
+  .person-role:not(:last-child)::after {
+    content: " · ";
+    color: var(--muted);
   }
 
   .footer-grid {
