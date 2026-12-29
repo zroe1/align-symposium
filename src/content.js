@@ -83,7 +83,9 @@ export const tracks = [
       "scale invariance",
       "multi-agent scaling",
       "complexity theory",
-      "feedback control theory",
+      "formal verification",
+      "statistical guarantees",
+      "deterministic guarantees",
       "self-modifying systems",
     ],
   },
@@ -198,11 +200,13 @@ export const metaReviewers = [
   { name: "Kate Donahue", role: "Value Alignment", affiliation: "UIUC Computer Science" },
   { name: "Rainer Engelken", role: "Learning Dynamics", affiliation: "UIUC Electrical & Computer Engineering" },
   { name: "Haohan Wang", role: "Robustness", affiliation: "UIUC Computer Science" },
+  { name: "Abram Demski", role: "Agent Foundations", affiliation: "Resolution" },
   { name: "Paul Rapoport", role: "Agent Foundations", affiliation: "UChicago / MATS" },
-  { name: "Aydin Mohseni", role: "Value Alignment & Agent Foundations", affiliation: "CMU / ∃xProof AI" },
+  { name: "Aydin Mohseni", role: "Value Alignment", affiliation: "CMU / ∃xProof AI" },
   { name: "Daniel Herrmann", role: "Interpretability", affiliation: "UNC / ∃xProof AI" },
-  { name: "Zephaniah Roe", role: "Open Track", affiliation: "UChicago XLab" },
   { name: "Dan MacKinlay", role: "Meta-review setup", affiliation: "Alignment Journal" },
+  { name: "Zephaniah Roe", role: "Open Track: Replications", affiliation: "UChicago XLab" },
+  { name: "Nalin Wadhwa", role: "Scalable Oversight: Formal Verification", affiliation: "UIUC Computer Science" },
 ];
 
 export const organizers = [
@@ -218,6 +222,7 @@ export const hosts = [
 ];
 
 export const partners = [
+  { name: "FAR.AI", role: "Organizing partner", url: "https://www.far.ai/" },
   { name: "Alignment Journal", role: "Partner", url: "https://alignmentjournal.org/" },
 ];
 
