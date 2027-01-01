@@ -238,9 +238,9 @@ export const metaReviewers = [
 ];
 
 export const organizers = [
-  { name: "Evan Coats", role: "Co-Chair", affiliation: "UIUC Siebel School" },
+  { name: "Evan Coats", role: "General Chair", affiliation: "UIUC Siebel School" },
   { name: "Jo Jiao", role: "Co-Chair", affiliation: "UChicago XLab; organizer of the first symposium" },
-  { name: "Chirag Rastogi", role: "Lead Organizer", affiliation: "UIUC Siebel School" },
+  { name: "Chirag Rastogi", role: "Co-Chair", affiliation: "UIUC Siebel School" },
   { name: "Madeleine Hoffman", role: "Lead Organizer", affiliation: "UChicago XLab" },
   { name: "Veronica Gordi", role: "Outreach Lead" },
 ];
