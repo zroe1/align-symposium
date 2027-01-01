@@ -1,75 +1,66 @@
-/* Hallmark · checked: 2026-12-30 · genre: editorial (inferred) · copy: verbatim
- * kept: palette, faces, hero art, section order · tokens live in index.css
- * built: the project · redesign: restyle · v2.0.0 */
+:root {
+  --maroon: #7a0019;
+  --navy: #13294b;
+  --ink: #1f2430;
+  --muted: #565c6b;
+  --line: #d9d3c8;
+  --tint: #f3efe8;
+  --card: #ffffff;
+}
+
 .container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 var(--space-lg);
+  padding: 0 24px;
 }
 
 /* Status bar */
 .status-bar {
   margin: 0;
-  padding: var(--space-xs) var(--space-md);
-  background: var(--status);
-  color: var(--status-text);
-  font-size: var(--text-small);
+  padding: 8px 16px;
+  background: #fff;
+  color: var(--navy);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
   font-weight: 600;
   text-align: center;
 }
 
 /* Nav */
 .nav {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 300;
-  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(251, 250, 247, 0.94);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
-  transform: translateY(-101%);
-  transition: transform 260ms var(--ease-out);
-}
-
-.nav-shown {
-  transform: none;
-}
-
-/* Tabbing into the hidden bar brings it down. */
-.nav:has(:focus-visible) {
-  transform: none;
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  height: var(--nav-height);
+  height: 60px;
 }
 
 .nav-brand {
-  font-family: var(--font-title);
-  font-size: 1.3125rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
   text-decoration: none;
   color: var(--maroon);
 }
 
 .nav-links {
   display: flex;
-  align-items: center;
-  gap: var(--space-lg);
+  gap: 28px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .nav-links a {
-  display: block;
-  padding: var(--space-xs) 0;
   text-decoration: none;
-  font-size: var(--text-label);
-  white-space: nowrap;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -77,303 +68,130 @@
   color: var(--maroon);
 }
 
-.nav-links a:active {
-  color: var(--maroon-dark);
-}
-
-/* The sun or moon at the end of the bar. Its icon lines up with the edge of the page, not its tap area. */
-.theme-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  width: 44px;
-  height: 44px;
-  margin: 0 calc(var(--space-sm) * -1);
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: var(--radius);
-  font: inherit;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.theme-button:hover {
-  color: var(--maroon);
-}
-
-.theme-button:active {
-  color: var(--maroon-dark);
-}
-
-.theme-button svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.theme-label {
-  display: none;
-}
-
 .nav-toggle {
   display: none;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  margin-right: calc(var(--space-sm) * -1);
-  padding: 0;
   background: none;
   border: 0;
+  padding: 8px;
   cursor: pointer;
-}
-
-.nav-toggle:active {
-  background: var(--tint);
 }
 
 .nav-toggle span {
   display: block;
   width: 22px;
   height: 2px;
-  margin: var(--space-2xs) auto;
+  margin: 4px 0;
   background: var(--ink);
 }
 
 /* Hero */
-/* One full-screen photo of the Rubenstein Forum with the text centred on it. --hero-fade is the strength of
-   the maroon over the photo, from 0 to 1. A thin, near-black maroon outline keeps the white text readable instead:
-   --hero-outline is its width, half of which shows outside the letters. */
+/* Main image: a strange attractor (Clifford map) in orange and red on the white page.
+   The first layer fades it out on the left so the text stays readable. */
 .hero {
-  --focus: var(--on-dark);
-  --hero-fade: 0.02;
-  --hero-outline: 0.5px;
-  --hero-overlay: linear-gradient(rgb(var(--maroon-tint) / var(--hero-fade)) 0 0);
-  display: grid;
-  align-items: center;
-  position: relative;
-  isolation: isolate;
-  /* As tall as the window, but never taller than the whole photo (its height is 66.45% of its width), so
-     the photo is not enlarged past the width of the window. Phones need 560px for the text. */
-  --hero-height: min(100svh - var(--status-height), max(560px, 66.45vw - var(--status-height)));
-  min-height: var(--hero-height);
-  padding: var(--space-2xl) 0;
-  background: var(--maroon-dark);
-  color: var(--on-dark);
-  text-align: center;
-  /* Keeps the fixed photo below inside the banner. */
-  clip-path: inset(0);
+  background: linear-gradient(
+      90deg,
+      rgba(251, 250, 247, 0.94) 0%,
+      rgba(251, 250, 247, 0.84) 42%,
+      rgba(251, 250, 247, 0.5) 62%,
+      rgba(251, 250, 247, 0.12) 80%,
+      rgba(251, 250, 247, 0) 92%
+    ),
+    url("./assets/hero-attractor.webp") right max(-11.7vw, -152px) top 14% / min(68vw, 900px) auto
+      no-repeat;
+  border-bottom: 1px solid var(--line);
+  padding: 96px 0 88px;
 }
 
-/* The photo stays still in the window while the text and the rest of the page scroll over it. It starts at
-   the top of the window, behind the status bar, so no gap opens above it. */
-.hero::before {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: calc(var(--hero-height) + var(--status-height));
-  background: var(--hero-overlay), url("./assets/hero-forum.webp") center 60% / cover no-repeat;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero::before {
-    position: absolute;
-    top: calc(var(--status-height) * -1);
-  }
-}
-
-/* A soft dark fade behind the text only, stronger behind the two lines of small text. It scrolls with the
-   text, and the blur keeps its edges from showing. --shade is its strength, from 0 to 1. */
-.hero .container,
-.hero-meta,
 .hero-edition {
-  position: relative;
-}
-
-.hero .container::before,
-.hero-meta::before,
-.hero-edition::before {
-  --shade: 0.28;
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 3%;
-  border-radius: 80px;
-  background: rgb(var(--black) / var(--shade));
-  filter: blur(40px);
-  pointer-events: none;
-}
-
-.hero-meta::before,
-.hero-edition::before {
-  --shade: 0.34;
-  inset: -8px -20px;
-  filter: blur(14px);
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-xs) var(--space-xl);
-  list-style: none;
-  padding: 0;
-  font-size: var(--text-label);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
   text-transform: uppercase;
-  text-shadow: var(--hero-shadow);
-  width: fit-content;
-  margin: 0 auto var(--space-lg);
-}
-
-.hero-meta li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.hero-icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 0.3px var(--outline));
-}
-
-.hero-meta .note-star {
-  padding-right: 0;
-  color: inherit;
-}
-
-.hero-meta,
-.hero-title,
-.hero-edition,
-.hero .button-ghost {
-  -webkit-text-stroke: var(--hero-outline) var(--outline);
-  paint-order: stroke fill;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--maroon);
+  margin: 0 0 16px;
 }
 
 .hero-title {
-  --hero-outline: 0.8px;
-  max-width: 1088px;
-  font-family: var(--font-title);
-  font-size: var(--text-hero);
-  text-shadow: var(--title-shadow);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  margin: 0 auto var(--space-lg);
+  max-width: 832px;
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 600;
+  margin: 0 0 24px;
 }
 
-.hero-edition {
-  font-family: var(--font-display);
-  font-size: var(--text-edition);
+.hero-summary {
+  font-size: 20px;
+  max-width: 720px;
+  margin: 0 0 24px;
+}
+
+.hero-meta {
+  list-style: none;
+  padding: 0;
   font-weight: 600;
-  text-shadow: var(--hero-shadow);
-  line-height: 1.35;
-  text-wrap: balance;
-  width: fit-content;
-  margin: 0 auto var(--space-xl);
+  line-height: 1.4;
+  margin: 0 0 32px;
+}
+
+.hero-meta li + li {
+  margin-top: 6px;
 }
 
 /* The star after a fact leads to its disclaimer in the footer. The padding makes it easy to tap. */
 .note-star {
-  padding: var(--space-xs) var(--space-md) var(--space-xs) 1px;
-  color: var(--star);
+  padding: 8px 14px 8px 1px;
+  color: var(--maroon);
   font-size: 1.3em;
   line-height: 1;
   text-decoration: none;
 }
 
-.note-star:hover,
-.note-star:active {
-  color: var(--on-dark);
+.note-star:hover {
+  color: var(--ink);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm);
+  gap: 12px;
+}
+
+.hero-note {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--muted);
 }
 
 .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: var(--space-xs) var(--space-lg);
-  border: 1px solid transparent;
-  border-radius: var(--radius);
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
   font-weight: 600;
-  line-height: 1.2;
+  font-size: 15px;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.12s var(--ease-out);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
 }
 
 .button-primary {
   background: var(--maroon);
-  color: var(--on-dark);
-}
-
-.button-primary:hover {
-  background: var(--maroon-dark);
-}
-
-.button-primary:active {
-  background: var(--ink);
-}
-
-.hero .button-ghost:not(:hover, :active) {
-  background: rgb(var(--black) / 0.45);
-}
-
-.hero .button-primary {
-  background: var(--on-dark);
-  color: var(--maroon);
-}
-
-.hero .button-primary:hover {
-  background: var(--tint);
-}
-
-.hero .button-primary:active {
-  background: var(--line);
+  color: #fff;
 }
 
 .button-ghost {
-  border-color: currentColor;
-  color: var(--on-dark);
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
 }
 
 .button-ghost:hover {
-  background: var(--on-dark-press);
-}
-
-.button-ghost:active {
-  background: var(--on-dark-line);
+  background: var(--tint);
 }
 
 /* Sections */
 .section {
-  padding: var(--space-3xl) 0;
+  padding: 88px 0;
 }
 
 .section-tint {
@@ -381,218 +199,111 @@
 }
 
 .section-dark {
-  --line: var(--on-dark-line);
-  --muted: var(--on-dark-muted);
-  --focus: var(--on-dark);
   background: var(--navy);
-  color: var(--on-dark);
+  color: #e9edf5;
 }
 
-/* The title on the left, its label on the right, one rule under both. */
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2xs) var(--space-lg);
-  margin-bottom: var(--space-xl);
-  padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--line);
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.section-dark .eyebrow {
+  color: #f0b8c4;
 }
 
 .section-title {
-  font-size: var(--text-section);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
-  margin: 0;
-}
-
-.section-label,
-.item-label {
-  margin: 0;
-  font-size: var(--text-label);
-  color: var(--muted);
-}
-
-/* The same pairing one level down: a route and its number. */
-.item-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-md);
-}
-
-.item-head h3,
-.subhead,
-.day h3,
-.after-item h3 {
-  font-size: var(--text-subhead);
-  margin: 0;
-}
-
-.item-label {
-  flex-shrink: 0;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 600;
+  margin: 0 0 32px;
 }
 
 .lede {
-  font-size: var(--text-lede);
-  max-width: 68ch;
+  font-size: 18px;
+  max-width: 780px;
   color: var(--muted);
-  margin: 0 0 var(--space-xl);
+  margin: -12px 0 40px;
+}
+
+.section-dark .lede {
+  color: #c9d2e3;
 }
 
 .prose p {
-  margin: 0 0 var(--space-md);
-  max-width: 65ch;
-}
-
-.prose p:last-child {
-  margin-bottom: 0;
+  margin: 0 0 18px;
+  font-size: 17px;
 }
 
 .subhead {
-  margin-bottom: var(--space-md);
+  font-size: 22px;
+  margin: 40px 0 16px;
 }
 
 .fine-print {
-  font-size: var(--text-small);
+  font-size: 14px;
   color: var(--muted);
-  margin: var(--space-md) 0 0;
+  margin: 16px 0 0;
 }
 
-.text-link {
-  color: var(--maroon);
-  font-weight: 600;
-  text-underline-offset: 3px;
+.section-dark .fine-print {
+  color: #aab5ca;
 }
 
-.text-link:hover {
-  text-decoration-thickness: 2px;
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
 }
 
-.text-link:active {
-  color: var(--maroon-dark);
+.card h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
 }
 
-/* The spiral, a strange attractor (Clifford map), in navy behind the Forum photo. The picture is used as a
-   mask, so the colour is exactly --navy. --spiral-strength sets how strong it looks, from 0 to 1. */
-#about {
-  --spiral-strength: 0.17;
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background: var(--paper);
-}
-
-.about-figure {
-  position: relative;
-}
-
-.about-figure::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -43%;
-  left: 10%;
-  width: 231%;
-  aspect-ratio: 1724 / 1262;
-  background: var(--navy);
-  mask: url("./assets/hero-attractor.webp") center / contain no-repeat;
-  opacity: var(--spiral-strength);
+.card p {
+  margin: 0 0 12px;
 }
 
 /* About */
-.submit-lower,
-.org-grid,
-.first-grid {
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xl);
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
   align-items: start;
 }
 
-.about-lede {
-  font-family: var(--font-display);
-  font-size: var(--text-item);
-  line-height: 1.4;
-}
-
-.about-size {
-  font-weight: 600;
-}
-
-/* On the light page the star takes the brand maroon. */
-.about-size .note-star,
-.about-size .note-star:hover {
-  color: var(--maroon);
-}
-
-/* The text runs beside the photo, then across the full width under it. */
-.about-wrap {
-  display: flow-root;
-}
-
-.about-wrap > p {
-  margin: 0 0 var(--space-md);
-  font-size: var(--text-lede);
-  text-wrap: pretty;
-}
-
-.about-wrap > .about-lede {
-  font-size: var(--text-item);
-}
-
-/* Larger text where the lines are longest, to keep them comfortable to read. */
-@media (min-width: 1000px) {
-  .about-wrap > p {
-    font-size: 1.25rem;
-    line-height: 1.6;
-  }
-
-  .about-wrap > .about-lede {
-    font-size: 1.5rem;
-    line-height: 1.4;
-  }
-}
-
-.about-wrap > p:last-child {
-  margin-bottom: 0;
-}
-
 .about-figure {
-  --gap: 48px;
-  float: right;
-  width: calc((100% - var(--gap)) / 2);
-  margin: var(--space-xs) 0 var(--space-lg) var(--gap);
+  margin: 0;
 }
 
 .about-figure img {
   width: 100%;
-  height: auto;
-  border-radius: var(--radius);
+  border-radius: 14px;
   display: block;
 }
 
 .about-figure figcaption {
-  font-size: var(--text-small);
+  font-size: 14px;
   color: var(--muted);
-  margin-top: var(--space-xs);
+  margin-top: 8px;
 }
 
-/* Tracks: three cards in a row, each with its picture on top. */
+/* Tracks */
 .track-grid {
   --track-gap: 20px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--track-gap);
 }
 
 .track-card {
   overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  padding: 0;
 }
 
 /* The picture element only swaps in the still version, so it stays out of the layout. */
@@ -615,31 +326,27 @@
 }
 
 .track-card h3 {
-  margin: 0 0 8px;
-  font-size: 24px;
-  line-height: 1.15;
+  font-size: 19px;
+  line-height: 1.25;
+  margin-bottom: 8px;
 }
 
 .track-card p {
-  margin: 0;
   font-size: 15px;
   line-height: 1.5;
+  margin-bottom: 0;
 }
 
 .track-card .track-number {
-  margin-bottom: 4px;
-  color: var(--maroon);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin-bottom: 4px;
 }
 
 /* The Open Track runs under the other three, with its picture on the left. */
 .track-card:last-child {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: calc((100% - 2 * var(--track-gap)) / 3) minmax(0, 1fr);
+  grid-template-columns: calc((100% - 2 * var(--track-gap)) / 3) 1fr;
   column-gap: var(--track-gap);
 }
 
@@ -647,6 +354,15 @@
   height: 100%;
   object-fit: cover;
   object-position: left;
+}
+
+.track-number,
+.route-number {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--maroon);
 }
 
 .track-topics {
@@ -666,140 +382,142 @@
   content: "\00a0· ";
 }
 
-@media (max-width: 760px) {
-  .track-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .track-card:last-child {
-    display: block;
-  }
-
-  .track-card:last-child .track-art {
-    height: auto;
-  }
-}
-
 /* Submit */
-.route-grid,
-.day-grid {
+.route-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xl);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
-.route p:last-child {
-  margin: 0;
+.route-card {
+  border-top: 4px solid var(--maroon);
 }
 
 .route-who {
-  margin: var(--space-xs) 0 var(--space-sm);
   font-weight: 600;
   color: var(--navy);
 }
 
 .submit-lower {
-  margin-top: var(--space-2xl);
-}
-
-.submit-lower p {
-  margin: 0 0 var(--space-md);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
 }
 
 .bullets {
-  padding-left: var(--space-md);
-  margin: 0 0 var(--space-lg);
+  padding-left: 20px;
+  margin: 0 0 24px;
 }
 
 .bullets li {
-  margin-bottom: var(--space-xs);
-}
-
-.bullets li::marker {
-  color: var(--maroon);
+  margin-bottom: 10px;
 }
 
 .submit-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-md) var(--space-lg);
+  gap: 16px 20px;
 }
 
-.submit-lower .submit-note {
+.callout {
+  background: var(--tint);
+  border-left: 4px solid var(--maroon);
+  padding: 12px 16px;
   margin: 0;
   font-weight: 600;
 }
 
-.date-list {
+.timeline {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-left: 2px solid var(--line);
 }
 
-.date-list li {
-  display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  gap: var(--space-md);
-  padding: var(--space-sm) 0;
-  border-top: 1px solid var(--line);
+.timeline li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 18px 20px;
 }
 
-.date-list-date {
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--maroon);
+}
+
+.timeline-date {
   font-weight: 600;
   color: var(--maroon);
 }
 
 /* Program */
-.day ul {
-  list-style: none;
-  margin: var(--space-md) 0 0;
-  padding: 0;
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
-.day li {
-  padding: var(--space-sm) 0;
-  border-top: 1px solid var(--line);
+.day-card {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.day-card h3 {
+  color: #fff;
+  font-size: 24px;
+  margin: 0 0 16px;
+}
+
+.day-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.day-card li {
+  margin-bottom: 10px;
 }
 
 /* After event */
-.after-item {
+.after-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-xs) var(--space-xl);
-  padding: var(--space-lg) 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
 }
 
-/* The first row sits under the section's own rule. */
-.after-item:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.after-item:last-child {
-  padding-bottom: 0;
+.after-item h3 {
+  font-size: 22px;
+  margin: 0 0 10px;
+  padding-top: 16px;
+  border-top: 2px solid var(--maroon);
 }
 
 .after-item p {
   margin: 0;
-  max-width: 68ch;
+  color: var(--muted);
 }
 
-/* People: a directory, one line per person. */
-.person-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* People */
+.person-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
 }
 
 .person {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 var(--space-xl);
-  align-items: baseline;
-  padding: var(--space-sm) 0;
-  border-top: 1px solid var(--line);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
 }
 
 .person p {
@@ -807,22 +525,27 @@
 }
 
 .person-name {
-  font-family: var(--font-display);
-  font-size: var(--text-lede);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 19px;
   font-weight: 600;
 }
 
 .person-role {
   color: var(--maroon);
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 4px !important;
 }
 
 .person-affiliation {
   color: var(--muted);
+  font-size: 14px;
 }
 
-.fine-print + .subhead,
 .org-grid {
-  margin-top: var(--space-2xl);
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
 }
 
 .org-list {
@@ -834,46 +557,60 @@
 .org-list li {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: var(--space-sm) 0;
-  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .org-list a {
   font-weight: 600;
   color: var(--navy);
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
-.org-list a:hover,
-.org-list a:active {
+.org-list a:hover {
   color: var(--maroon);
-  text-decoration-color: currentColor;
+  text-decoration: underline;
 }
 
 .org-list span {
-  font-size: var(--text-small);
+  font-size: 14px;
   color: var(--muted);
 }
 
 /* First edition */
+.first-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
 .quote {
   margin: 0;
+  padding: 28px 32px;
+  background: var(--card);
+  border-left: 4px solid var(--maroon);
+  border-radius: 0 14px 14px 0;
 }
 
 .quote p {
-  font-family: var(--font-display);
-  font-size: 1.625rem;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 26px;
+  font-style: italic;
   line-height: 1.4;
-  text-indent: -0.42em;
-  margin: 0 0 var(--space-md);
+  margin: 0 0 12px;
+}
+
+.text-link {
+  color: var(--maroon);
+  font-weight: 600;
+  text-underline-offset: 3px;
 }
 
 .quote cite {
   font-style: normal;
   color: var(--muted);
-  font-size: var(--text-label);
+  font-size: 14px;
 }
 
 /* FAQ */
@@ -881,122 +618,90 @@
   max-width: 820px;
 }
 
-.faq-item + .faq-item {
-  border-top: 1px solid var(--line);
-}
-
-.faq-item:first-child .faq-q {
-  padding-top: 0;
+.faq-item {
+  border-bottom: 1px solid var(--line);
 }
 
 .faq-q {
   width: 100%;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-md);
+  align-items: center;
+  gap: 16px;
   background: none;
   border: 0;
-  padding: var(--space-md) 0;
+  padding: 20px 0;
   font: inherit;
-  font-size: 1.0625rem;
+  font-size: 17px;
   font-weight: 600;
   text-align: left;
   color: var(--ink);
   cursor: pointer;
 }
 
-.faq-q:hover {
-  color: var(--maroon);
-}
-
-.faq-q:active {
-  color: var(--maroon-dark);
-}
-
 .faq-icon {
-  flex-shrink: 0;
-  font-size: var(--text-item);
-  line-height: 1;
+  font-size: 22px;
   color: var(--maroon);
 }
 
 .faq-a {
-  margin: 0 0 var(--space-lg);
-  max-width: 70ch;
+  margin: 0 0 20px;
   color: var(--muted);
 }
 
 /* Footer */
 .footer {
-  --line: var(--on-dark-line);
-  --focus: var(--on-dark);
-  background: var(--footer);
-  color: var(--footer-text);
-  padding: var(--space-2xl) 0 var(--space-lg);
-  font-size: var(--text-label);
+  background: #12161f;
+  color: #c4c9d4;
+  padding: 56px 0 24px;
+  font-size: 15px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xl);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
 }
 
 .footer p {
-  margin: 0 0 var(--space-xs);
+  margin: 0 0 6px;
 }
 
-.footer .footer-title {
-  color: var(--on-dark);
+.footer-title {
+  color: #fff;
   font-weight: 600;
-  margin-bottom: var(--space-sm);
+  margin-bottom: 12px !important;
 }
 
 .footer a {
-  text-underline-offset: 3px;
+  color: #e6e9ef;
 }
 
-.footer a:hover,
-.footer a:active {
-  color: var(--on-dark);
-}
-
-/* The rules line up with the text, not with the container's outer edge. */
 .footer-notes,
 .footer-bottom {
-  position: relative;
-  margin-top: var(--space-xl);
-  padding-top: var(--space-lg);
-}
-
-.footer-notes::before,
-.footer-bottom::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: var(--space-lg);
-  right: var(--space-lg);
-  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-notes {
-  font-size: var(--text-small);
+  padding-top: 28px;
+  font-size: 14px;
 }
 
 /* Lights up when a reader arrives from its star in the header. */
 .footer-note:target {
-  color: var(--on-dark);
-  background: var(--footer-lit);
-  box-shadow: 0 0 0 var(--space-sm) var(--footer-lit);
-  border-radius: var(--radius);
+  color: #fff;
+  background: #33222d;
+  box-shadow: 0 0 0 12px #33222d;
+  border-radius: 4px;
 }
 
 .footer-bottom {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-md);
-  font-size: var(--text-small);
+  gap: 16px;
+  padding-top: 20px;
+  font-size: 13px;
 }
 
 .footer-bottom a {
@@ -1004,79 +709,41 @@
 }
 
 /* Responsive */
-/* The smallest phones: less space above and below, so the text fits the photo, and the menu on one line. */
-@media (max-width: 360px) {
-  .nav-brand {
-    font-size: 1rem;
-    white-space: nowrap;
-  }
-
-  .hero {
-    padding: var(--space-xl) 0;
-  }
-}
-
-/* Phones held sideways: tighter, so the whole banner fits. */
-@media (max-height: 500px) {
-  .hero {
-    padding: var(--space-lg) 0;
-  }
-
-  .hero-title {
-    font-size: 2.875rem;
-    margin-bottom: var(--space-md);
-  }
-
-  .hero-meta {
-    margin-bottom: var(--space-md);
-  }
-
-  .hero-edition {
-    font-size: var(--text-lede);
-    margin-bottom: var(--space-lg);
-  }
-}
-
 @media (max-width: 900px) {
-  /* Stacked, so the fade behind the date and the venue is only as wide as they are. */
-  .hero-meta {
-    flex-direction: column;
-    align-items: center;
-  }
-
+  .about-grid,
   .submit-lower,
   .first-grid,
   .org-grid,
   .route-grid,
   .day-grid,
-  .after-item {
-    grid-template-columns: minmax(0, 1fr);
+  .after-grid {
+    grid-template-columns: 1fr;
   }
 
-  /* Once the routes stack, a rule separates them. */
-  .route + .route {
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--line);
+  .submit-lower,
+  .org-grid {
+    row-gap: 0;
   }
 
-  .route-grid {
-    gap: var(--space-lg);
+  .after-grid {
+    gap: 28px;
   }
 
-  /* Narrow screens get a lighter file. When the sides are cut off, the tower stays in view. */
-  .hero::before {
-    background-image: var(--hero-overlay), url("./assets/hero-forum-small.webp");
-    background-position: 0 0, 72% 60%;
+  .about-figure {
+    max-width: 480px;
   }
 
-  .about-figure::before {
-    top: -34%;
-    left: 0;
-    width: 212%;
+  /* On narrow screens the main image sits below the text instead of beside it.
+     0.732 is the image's height divided by its width. */
+  .hero {
+    --hero-art: clamp(320px, 88vw, 620px);
+    padding-bottom: calc(var(--hero-art) * 0.732 + 36px);
+    background: url("./assets/hero-attractor.webp") center bottom 20px / var(--hero-art) auto
+      no-repeat;
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 760px) {
   .nav-toggle {
     display: block;
   }
@@ -1084,15 +751,14 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: var(--nav-height);
+    top: 60px;
     left: 0;
     right: 0;
     flex-direction: column;
-    align-items: stretch;
     gap: 0;
-    background: var(--paper);
+    background: #fbfaf7;
     border-bottom: 1px solid var(--line);
-    padding: var(--space-xs) var(--space-lg);
+    padding: 8px 24px;
   }
 
   .nav-links-open {
@@ -1100,120 +766,72 @@
   }
 
   .nav-links li a {
-    padding: var(--space-sm) 0;
-    font-size: 1rem;
-  }
-
-  .theme-button {
-    justify-content: flex-start;
-    width: 100%;
-    margin: 0;
-  }
-
-  .theme-label {
-    display: inline;
-  }
-
-  .hero-meta {
-    font-size: var(--text-small);
-    letter-spacing: 0.08em;
-  }
-
-  .hero-meta li {
     display: block;
+    padding: 10px 0;
   }
 
-  .hero-icon {
-    margin-right: var(--space-2xs);
-    vertical-align: -4px;
+  .hero {
+    padding-top: 64px;
   }
 
-  .hero-actions .button {
-    padding-inline: var(--space-md);
+  .hero-summary {
+    font-size: 18px;
   }
 
   .section {
-    padding: var(--space-2xl) 0;
+    padding: 64px 0;
   }
 
-  .section-head {
-    margin-bottom: var(--space-lg);
+  .track-grid {
+    grid-template-columns: 1fr;
   }
 
-  /* Each person becomes a short block: name, then role, then affiliation. */
+  .track-card:last-child {
+    display: block;
+  }
+
+  .track-card:last-child .track-art {
+    height: auto;
+  }
+
+  /* People become one compact list instead of a card each. */
+  .person-grid {
+    display: block;
+    padding: 2px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
   .person {
-    grid-template-columns: minmax(0, 1fr);
-    font-size: var(--text-label);
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 14px;
     line-height: 1.45;
   }
 
+  .person + .person {
+    border-top: 1px solid var(--line);
+  }
+
+  .person-name {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .person-role,
+  .person-affiliation {
+    display: inline;
+  }
+
+  .person-role:not(:last-child)::after {
+    content: " · ";
+    color: var(--muted);
+  }
+
   .footer-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
-}
-
-/* With no room beside it, the photo sits under the summary and the headcount. */
-@media (max-width: 900px) {
-  .about-wrap {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .about-wrap > * {
-    order: 1;
-  }
-
-  .about-wrap > .about-lede,
-  .about-wrap > .about-size {
-    order: 0;
-  }
-
-  .about-figure {
-    float: none;
-    width: min(100%, 480px);
-    margin: var(--space-xs) 0 var(--space-lg);
-  }
-}
-
-@media (max-width: 480px) {
-  .date-list li {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-  }
-
-  .quote p {
-    font-size: var(--text-item);
-  }
-}
-
-/* Dark mode: the places where a colour token does two jobs. The tokens themselves change in index.css. */
-[data-theme="dark"] .hero {
-  background: var(--hero-base);
-}
-
-[data-theme="dark"] .button-primary,
-[data-theme="dark"] .button-primary:active {
-  background: var(--button);
-}
-
-[data-theme="dark"] .button-primary:hover {
-  background: var(--button-press);
-}
-
-[data-theme="dark"] .hero .button-primary {
-  background: var(--on-dark);
-  color: var(--hero-button-text);
-}
-
-[data-theme="dark"] .hero .button-primary:hover,
-[data-theme="dark"] .hero .button-primary:active {
-  background: var(--hero-button-press);
-}
-
-[data-theme="dark"] .route-who,
-[data-theme="dark"] .org-list a {
-  color: var(--label-blue);
-}
-
-[data-theme="dark"] .about-figure::before {
-  background: var(--spiral);
 }
