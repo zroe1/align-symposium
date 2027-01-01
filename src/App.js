@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import "./App.css";
 import forum from "./assets/forum.jpg";
+import TowerMenu from "./TowerMenu";
 import TrackArt from "./TrackArt";
 import {
   event,
@@ -39,26 +40,72 @@ const navLinks = [
   ["FAQ", "faq"],
 ];
 
-const Section = ({ id, eyebrow, title, tone = "light", children }) => (
+const Section = ({ id, label, title, tone = "light", children }) => (
   <section id={id} className={`section section-${tone}`}>
     <div className="container">
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      {title && <h2 className="section-title">{title}</h2>}
+      <div className="section-head">
+        <h2 className="section-title">{title}</h2>
+        {label && <p className="section-label">{label}</p>}
+      </div>
       {children}
     </div>
   </section>
 );
 
+// The bar stays out of sight while the page is at the top, so the banner opens on its own. It slides down
+// once scrolling starts, and whenever a link in it takes the keyboard focus.
+const isScrolled = () => window.scrollY > 48;
+
+// Light is the default. The choice is a data-theme attribute on <html>, set again in index.html on the next visit.
+const ThemeButton = () => {
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === "dark");
+  const toggle = () => {
+    const next = !dark;
+    if (next) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // Storage is blocked: the choice lasts until the page is closed.
+    }
+    setDark(next);
+  };
+  return (
+    <button type="button" className="theme-button" aria-label="Dark mode" aria-pressed={dark} onClick={toggle}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {dark ? (
+          <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        ) : (
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+        )}
+      </svg>
+      <span className="theme-label">Dark mode</span>
+    </button>
+  );
+};
+
 const Nav = () => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(isScrolled);
+  useEffect(() => {
+    // The sections do not exist yet when the browser looks for a link's #target, so go there now.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && window.scrollY === 0) target.scrollIntoView({ behavior: "instant" });
+    const update = () => setScrolled(isScrolled());
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
-    <nav className="nav">
+    <nav className={`nav ${scrolled || open ? "nav-shown" : ""}`}>
       <div className="container nav-inner">
         <a href="#top" className="nav-brand">
           Chicago Symposium on AI Alignment
         </a>
         <button
+          type="button"
           className="nav-toggle"
+          aria-controls="nav-links"
           aria-label="Toggle navigation"
           aria-expanded={open}
           onClick={() => setOpen(!open)}>
@@ -66,7 +113,7 @@ const Nav = () => {
           <span />
           <span />
         </button>
-        <ul className={`nav-links ${open ? "nav-links-open" : ""}`}>
+        <ul id="nav-links" className={`nav-links ${open ? "nav-links-open" : ""}`}>
           {navLinks.map(([label, id]) => (
             <li key={id}>
               <a href={`#${id}`} onClick={() => setOpen(false)}>
@@ -74,6 +121,9 @@ const Nav = () => {
               </a>
             </li>
           ))}
+          <li>
+            <ThemeButton />
+          </li>
         </ul>
       </div>
     </nav>
@@ -88,20 +138,30 @@ const NoteStar = ({ id }) =>
     </a>
   ) : null;
 
+// Small line icons beside the date and the venue in the hero.
+const metaIcons = {
+  when: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+  where: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+};
+
 const Hero = () => (
   <header id="top" className="hero">
     <div className="container">
-      <p className="hero-edition">{event.edition}</p>
-      <h1 className="hero-title">{event.name}</h1>
-      <p className="hero-summary">{event.summary}</p>
       <ul className="hero-meta">
-        {["when", "where", "who"].map((id) => (
+        {["when", "where"].map((id) => (
           <li key={id}>
-            {event[id]}
-            <NoteStar id={id} />
+            <svg className="hero-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={metaIcons[id]} />
+            </svg>
+            <span>
+              {event[id]}
+              <NoteStar id={id} />
+            </span>
           </li>
         ))}
       </ul>
+      <h1 className="hero-title">{event.name}</h1>
+      <p className="hero-edition">{event.edition}</p>
       <div className="hero-actions">
         <a className="button button-primary" href={event.submissionsUrl || interestUrl}>
           {event.submissionsUrl ? "Submit your research" : "Register interest"}
@@ -115,36 +175,40 @@ const Hero = () => (
           </a>
         )}
       </div>
-      {!event.submissionsUrl && <p className="hero-note">{event.submissionsNote}</p>}
     </div>
   </header>
 );
 
 const About = () => (
-  <Section id="about" eyebrow="Why this symposium" title="Creating a hub for alignment research">
-    <div className="about-grid">
-      <div className="prose">
-        {mission.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </div>
+  <Section id="about" title="A hub for alignment research">
+    <div className="about-wrap">
       <figure className="about-figure">
         <img
           src={forum}
-          alt="The David Rubenstein Forum at sunset, with Rockefeller Chapel and the downtown Chicago skyline behind it"
+          width="1100"
+          height="1100"
+          alt="The David Rubenstein Forum tower at sunset, with Rockefeller Chapel and the downtown skyline behind it"
         />
         <figcaption>The David Rubenstein Forum, home of the first symposium in 2025. Photo: Brett Beyer.</figcaption>
       </figure>
+      <p className="about-lede">{event.summary}</p>
+      <p className="about-size">
+        {event.who}
+        <NoteStar id="who" />
+      </p>
+      {mission.map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
     </div>
   </Section>
 );
 
 const Tracks = () => (
-  <Section id="tracks" tone="tint" eyebrow="Research scope" title="Tracks">
+  <Section id="tracks" tone="tint" title="Tracks">
     <p className="lede">{tracksIntro}</p>
     <div className="track-grid">
       {tracks.map((track, i) => (
-        <article key={track.name} className="card track-card">
+        <article key={track.name} className="track-card">
           <TrackArt kind={track.art} />
           <div className="track-body">
             <p className="track-number">{i < 3 ? `Track ${i + 1}` : "Plus"}</p>
@@ -165,12 +229,14 @@ const Tracks = () => (
 );
 
 const Submit = () => (
-  <Section id="submit" eyebrow="Call for submissions" title="Three ways to take part">
+  <Section id="submit" label="Call for submissions" title="Three ways to take part">
     <div className="route-grid">
       {routes.map((route, i) => (
-        <article key={route.name} className="card route-card">
-          <p className="route-number">Route {i + 1}</p>
-          <h3>{route.name}</h3>
+        <article key={route.name} className="route">
+          <div className="item-head">
+            <h3>{route.name}</h3>
+            <p className="item-label">Route {i + 1}</p>
+          </div>
           <p className="route-who">{route.who}</p>
           <p>{route.description}</p>
         </article>
@@ -198,7 +264,7 @@ const Submit = () => (
           </a>
         ) : (
           <div className="submit-actions">
-            <p className="callout">{event.submissionsNote}</p>
+            <p className="submit-note">{event.submissionsNote}</p>
             <a className="button button-primary" href={interestUrl}>
               Register interest
             </a>
@@ -207,10 +273,10 @@ const Submit = () => (
       </div>
       <div>
         <h3 className="subhead">Key dates (tentative)</h3>
-        <ol className="timeline">
+        <ol className="date-list">
           {dates.map((d) => (
             <li key={d.label}>
-              <span className="timeline-date">{d.date}</span>
+              <span className="date-list-date">{d.date}</span>
               <span>{d.label}</span>
             </li>
           ))}
@@ -221,11 +287,11 @@ const Submit = () => (
 );
 
 const Program = () => (
-  <Section id="program" tone="dark" eyebrow="Three days" title="Program">
+  <Section id="program" tone="dark" label="Three days" title="Program">
     <p className="lede">{program.intro}</p>
     <div className="day-grid">
       {program.days.map((d) => (
-        <article key={d.day} className="day-card">
+        <article key={d.day} className="day">
           <h3>{d.day}</h3>
           <ul>
             {d.items.map((item) => (
@@ -240,8 +306,8 @@ const Program = () => (
 );
 
 const AfterEvent = () => (
-  <Section tone="tint" eyebrow="Beyond the weekend" title="From ideas to funded research">
-    <div className="after-grid">
+  <Section tone="tint" label="Beyond the weekend" title="From ideas to funded research">
+    <div className="after-list">
       {afterEvent.map((item) => (
         <article key={item.name} className="after-item">
           <h3>{item.name}</h3>
@@ -253,19 +319,19 @@ const AfterEvent = () => (
 );
 
 const PersonGrid = ({ people }) => (
-  <div className="person-grid">
+  <ul className="person-list">
     {people.map((p) => (
-      <div key={p.name} className="person">
+      <li key={p.name} className="person">
         <p className="person-name">{p.name}</p>
         <p className="person-role">{p.role}</p>
         {p.affiliation && <p className="person-affiliation">{p.affiliation}</p>}
-      </div>
+      </li>
     ))}
-  </div>
+  </ul>
 );
 
 const People = () => (
-  <Section id="people" tone="tint" eyebrow="Who's involved" title="People">
+  <Section id="people" tone="tint" label="Who's involved" title="People">
     <h3 className="subhead">Meta-review committee</h3>
     <PersonGrid people={metaReviewers} />
     <p className="fine-print">More committee members will be announced soon.</p>
@@ -299,14 +365,14 @@ const People = () => (
 );
 
 const FirstEdition = () => (
-  <Section eyebrow="Building on 2025" title="The first Chicago Symposium">
+  <Section label="Building on 2025" title="The first Chicago Symposium">
     <div className="first-grid">
       <div className="prose">
         <p>{firstEdition.summary}</p>
         <p>{firstEdition.changes}</p>
         <p>
           <a className="text-link" href={firstEdition.archiveUrl}>
-            {firstEdition.archiveLabel} <span aria-hidden="true">→</span>
+            {firstEdition.archiveLabel}
           </a>
         </p>
       </div>
@@ -320,16 +386,22 @@ const FirstEdition = () => (
 
 const FAQItem = ({ q, a, link }) => {
   const [open, setOpen] = useState(false);
+  const answerId = useId();
   return (
     <div className="faq-item">
-      <button className="faq-q" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        className="faq-q"
+        aria-expanded={open}
+        aria-controls={open ? answerId : undefined}
+        onClick={() => setOpen(!open)}>
         <span>{q}</span>
         <span className="faq-icon" aria-hidden="true">
           {open ? "−" : "+"}
         </span>
       </button>
       {open && (
-        <p className="faq-a">
+        <p id={answerId} className="faq-a">
           {a}
           {link && (
             <>
@@ -347,7 +419,7 @@ const FAQItem = ({ q, a, link }) => {
 };
 
 const FAQ = () => (
-  <Section id="faq" tone="tint" eyebrow="Questions" title="FAQ">
+  <Section id="faq" tone="tint" label="Questions" title="FAQ">
     <div className="faq-list">
       {faq.map((f) => (
         <FAQItem key={f.q} {...f} />
@@ -423,6 +495,7 @@ function App() {
         <FAQ />
       </main>
       <Footer />
+      <TowerMenu items={navLinks} />
     </>
   );
 }
