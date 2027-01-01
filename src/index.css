@@ -1,94 +1,3 @@
-/* Stands in for the title font until it loads, narrowed to take about the same room so nothing jumps. */
-@font-face {
-  font-family: "Title Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
-  font-weight: 800;
-  size-adjust: 69%;
-}
-
-/* Design tokens: every colour, font and spacing step used in App.css comes from here. */
-:root {
-  color-scheme: light;
-  --maroon: #7a0019;
-  --maroon-dark: #5c0013;
-  --maroon-tint: 92 0 19;
-  --black: 0 0 0;
-  --outline: #240007;
-  --hero-shadow: 0 0 8px rgb(36 0 7 / 0.45);
-  --title-shadow: 0 1px 14px rgb(36 0 7 / 0.35);
-  --navy: #13294b;
-  --ink: #1f2430;
-  --muted: #565c6b;
-  --line: #d9d3c8;
-  --paper: #fbfaf7;
-  --tint: #f3efe8;
-  --card: #ffffff;
-  --status: #ffffff;
-  --status-text: var(--navy);
-
-  /* Text and rules on the dark surfaces (hero, program, footer, status bar). */
-  --on-dark: #fdfbf8;
-  --on-dark-muted: #c9d2e3;
-  --on-dark-line: rgb(253 251 248 / 0.2);
-  --on-dark-press: rgb(253 251 248 / 0.12);
-  --star: #f7a8b8;
-  --footer: #12161f;
-  --footer-text: #c4c9d4;
-  --footer-lit: #33222d;
-
-  --focus: var(--maroon);
-
-  --font-display: "Source Serif 4", Georgia, serif;
-  /* Every heading, and the site name in the menu. */
-  --font-title: "Big Shoulders", "Title Fallback", "Inter", sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --text-small: 0.875rem;
-  --text-label: 0.9375rem;
-  --text-lede: 1.125rem;
-  --text-item: 1.375rem;
-  --text-section: clamp(2.5rem, 5.2vw, 3.5rem);
-  --text-subhead: 1.75rem;
-  --text-hero: clamp(2rem, 10.8vw, 8rem);
-  --text-edition: clamp(1.25rem, 2.2vw, 1.75rem);
-
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-
-  --radius: 4px;
-  --nav-height: 60px;
-  --status-height: 38px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Dark mode, turned on with the button in the menu bar. Everyone starts with light. The darks are the navy of the tower at dusk. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --maroon: #f2a0b0;
-  --maroon-dark: #f8c3cd;
-  --ink: #e8ebf2;
-  --muted: #aab4c8;
-  --line: #2c3c5c;
-  --paper: #0d1729;
-  --tint: #12203a;
-  --card: #182948;
-  --status: var(--navy);
-  --status-text: var(--on-dark);
-  --hero-base: #5c0013;
-  --hero-button-text: #7a0019;
-  --hero-button-press: #e9e4dc;
-  --button: #a3173a;
-  --button-press: #8a1230;
-  --label-blue: #b9cdf0;
-  --spiral: #8fb0e6;
-}
-
 *,
 *::before,
 *::after {
@@ -97,16 +6,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-height);
-  overflow-x: clip;
+  scroll-padding-top: 72px;
 }
 
 body {
   margin: 0;
-  overflow-x: clip;
-  font-family: var(--font-body);
-  color: var(--ink);
-  background: var(--paper);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2430;
+  background: #fbfaf7;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -114,38 +21,10 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-title);
-  font-weight: 700;
-  line-height: 1.15;
-  min-width: 0;
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
-p,
-li {
-  text-wrap: pretty;
+  font-family: "Source Serif 4", Georgia, serif;
+  line-height: 1.2;
 }
 
 a {
   color: inherit;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-  }
 }
